@@ -1,8 +1,50 @@
 {
-  "updatedAt": "2026-11-24T23:04:00+08:00",
+  "updatedAt": "2026-11-25T22:58:30+08:00",
   "status": "updated",
-  "summary": "严格24小时核实5项技术簇（6个提交）：StanfordVL渲染/环境迁移与姿态差修复、Isaac Lab主动注视、ACT dtype及VLA分项日志。Agent无已验证新增；大模型训练工程1项，非新模型。",
+  "summary": "严格24小时精选3项工程簇：StanfordVL Newton测试/位姿语义，LeRobot关节仿射与样本加权器解包；具身Agent和具身大模型均无已验证新增。",
   "items": [
+    {
+      "type": "research",
+      "title": "StanfordVL Newton子集CI与场景位姿/接触语义对齐",
+      "source": "StanfordVL / BEHAVIOR-1K贡献者",
+      "publishedAt": "2026-11-24T17:55:38Z",
+      "commitSha": "b625f6ac7d17dea53a2a63546dde9ee69f803cca",
+      "url": "https://github.com/StanfordVL/BEHAVIOR-1K/commit/b625f6ac7d17dea53a2a63546dde9ee69f803cca",
+      "signals": [
+        "Newton以CUDA且无renderer运行选定suite；物理粒子仍skip，OSC因缺重力/Coriolis补偿移除，不能称全后端等价。",
+        "停止状态从USD读pose；运行中场景子树移动更新世界根关节、旋转线/角速度，固定根通知solver并清step graph；接触view限显式启用报告的body。",
+        "已读CI、backend/scene及部分测试补丁，未运行上游GPU/仿真测试。"
+      ],
+      "decision": "11月30日公平评测延伸：列后端、skip和控制器覆盖；12月回归复查。",
+      "lineage": "李飞飞相关 / StanfordVL"
+    },
+    {
+      "type": "research",
+      "title": "JointAffine对齐关节单位、方向与统计量",
+      "source": "Hugging Face / LeRobot贡献者",
+      "publishedAt": "2026-11-24T17:20:42Z",
+      "commitSha": "b07adcc5e3ce42c26a248236dbb3571f84c28c43",
+      "url": "https://github.com/huggingface/lerobot/commit/b07adcc5e3ce42c26a248236dbb3571f84c28c43",
+      "signals": [
+        "JointAffineProcessorStep对state/action前n项执行scale*x+offset，inverse作反变换；整数输入转浮点、尾部保持。",
+        "std乘绝对scale，负scale交换min/max及互补分位点；只处理已提供统计，缺互补分位回退原值，调用者须保证统计完整。",
+        "作者测试包括度转弧度、夹爪0–100到0–1、逆变换、随机统计和save/load；本轮只读未执行上游。"
+      ],
+      "decision": "11月30日同动作语义评测延伸与毕业项目：统计量和数据一起转换，不能只换输入单位。"
+    },
+    {
+      "type": "research",
+      "title": "样本加权器读取解包策略配置",
+      "source": "Hugging Face / LeRobot贡献者",
+      "publishedAt": "2026-11-24T17:04:21Z",
+      "commitSha": "de011c1053553bcd675a06a4bfe52c8c627b321c",
+      "url": "https://github.com/huggingface/lerobot/commit/de011c1053553bcd675a06a4bfe52c8c627b321c",
+      "signals": [
+        "训练创建sample_weighter前调用accelerator.unwrap_model(policy)，使DDP/FSDP包装后仍可读policy.config。",
+        "只改权重器构建入口，不改样本分布目标或新增VLA架构；本轮未实跑多卡训练，不能称模型控制能力提升。"
+      ],
+      "decision": "11月30日训练资源与加权协议：记录实际weighter配置、包装环境与源版本。"
+    },
     {
       "type": "research",
       "title": "OmniGibson新增Newton RGB渲染并升级Kit运行环境",
@@ -210,6 +252,49 @@
     }
   ],
   "auditReview": {
+    "windowStart": "2026-11-24T22:58:30+08:00",
+    "windowEnd": "2026-11-25T22:58:30+08:00",
+    "reviewedAt": "2026-11-25T22:58:30+08:00",
+    "verifiedTechnicalClusters": 3,
+    "researchTracks": {
+      "EmbodiedAgent": {
+        "status": "no_verified_change",
+        "newClusters": 0,
+        "evidence": [
+          "https://arxiv.org/abs/2611.29338",
+          "https://sa.catapult.org.uk/news/satellite-applications-catapult-to-test-autonomous-robotics-on-the-international-space-station/"
+        ]
+      },
+      "EmbodiedLargeModels": {
+        "status": "no_verified_change",
+        "newClusters": 0,
+        "evidence": [
+          "https://developers.openai.com/api/docs/models/gpt-6-astra",
+          "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+          "https://platform.qianwenai.com/docs/changelog/models"
+        ]
+      }
+    },
+    "deduplicatedTrackClusters": 0,
+    "lineages": {
+      "StanfordVL": "updated",
+      "WorldLabs": "no_verified_change",
+      "AMI": "no_verified_change",
+      "MetaHistorical": "no_verified_change"
+    },
+    "verifiedJobCount": 0,
+    "verifiedInterviewCount": 0,
+    "curriculumChanged": false,
+    "summary": "严格24小时精选3项工程簇：StanfordVL Newton测试/位姿语义，LeRobot关节仿射与样本加权器解包；具身Agent和具身大模型均无已验证新增。",
+    "limitations": [
+      "11/11 default-branch commit queries and 11/11 latest-five-release queries succeeded; not exhaustive.",
+      "Three selected commits reviewed in relevant implementation and test sections; other IsaacLab candidates not counted.",
+      "Upstream simulator/GPU and multi-GPU tests not executed.",
+      "nanoAstra v1 original 2026-11-22T09:15:32Z outside window; historical reading candidate only.",
+      "Job refresh/repost dates not treated as employer original publication."
+    ]
+  },
+  "previousAuditReview": {
     "windowStart": "2026-11-23T23:04:00+08:00",
     "windowEnd": "2026-11-24T23:04:00+08:00",
     "reviewedAt": "2026-11-24T23:04:00+08:00",
@@ -264,65 +349,6 @@
         "publishedAt": "2026-11-23T01:51:57Z",
         "countedInStrictWindow": false,
         "decision": "部署、时序记忆候选，未复现，不按今日媒体重计。"
-      }
-    ]
-  },
-  "previousAuditReview": {
-    "windowStart": "2026-11-22T22:02:42+08:00",
-    "windowEnd": "2026-11-23T22:02:42+08:00",
-    "reviewedAt": "2026-11-23T22:02:42+08:00",
-    "verifiedTechnicalClusters": 2,
-    "researchTracks": {
-      "EmbodiedAgent": {
-        "status": "no_verified_change",
-        "newClusters": 0,
-        "evidence": [
-          "https://arxiv.org/abs/2611.26376"
-        ]
-      },
-      "EmbodiedLargeModels": {
-        "status": "updated",
-        "newClusters": 1,
-        "evidence": [
-          "https://github.com/huggingface/lerobot/commit/8476881bfb5d6f412a651a66517ed0502d849d9e",
-          "https://openai.com/index/gpt-6-astra/",
-          "https://www.anthropic.com/claude-fable-and-mythos-5-2",
-          "https://docs.qwencloud.com/changelog/models"
-        ]
-      }
-    },
-    "deduplicatedTrackClusters": 1,
-    "lineages": {
-      "StanfordVL": "no_verified_change",
-      "WorldLabs": "no_verified_change",
-      "AMI": "no_verified_change",
-      "MetaHistorical": "no_verified_change"
-    },
-    "verifiedJobCount": 0,
-    "verifiedInterviewCount": 0,
-    "curriculumChanged": false,
-    "summary": "严格24小时核实2项技术簇：FastWAM预测帧接口、Isaac Lab输送带API。具身Agent0，大模型工程新增1；双团队无已验证新增，两地可靠新JD/面经0。",
-    "limitations": [
-      "默认分支commits和最近5个release，非所有分支/地区穷尽；上游测试与权重均未执行。",
-      "32秒接缝另行补查官方仓库，不把抓取时间当首发。",
-      "招聘转载更新日/截止日不等于企业首发；未编造面经。"
-    ],
-    "historicalCatchups": [
-      {
-        "title": "UniCraft",
-        "url": "https://arxiv.org/abs/2611.26376",
-        "publishedAt": "2026-11-19T16:37:10Z",
-        "version": "v1",
-        "countedInStrictWindow": false,
-        "decision": "12月技能编排/状态机复查，先补读全文再引用性能。"
-      },
-      {
-        "title": "Devol-ONE",
-        "url": "https://arxiv.org/abs/2609.32193",
-        "publishedAt": "2026-09-26T03:35:15Z",
-        "version": "v2 2026-10-01T06:42:05Z",
-        "countedInStrictWindow": false,
-        "decision": "V-JEPA表征与动作生成的后续阅读候选；不能因采用V-JEPA就标记LeCun团队发布。"
       }
     ]
   },
@@ -495,28 +521,30 @@
     "curriculumChanged": false
   },
   "currentAudit": {
-    "windowStart": "2026-11-23T23:04:00+08:00",
-    "windowEnd": "2026-11-24T23:04:00+08:00",
-    "reviewedAt": "2026-11-24T23:04:00+08:00",
-    "verifiedTechnicalClusters": 5,
+    "windowStart": "2026-11-24T22:58:30+08:00",
+    "windowEnd": "2026-11-25T22:58:30+08:00",
+    "reviewedAt": "2026-11-25T22:58:30+08:00",
+    "verifiedTechnicalClusters": 3,
     "researchTracks": {
       "EmbodiedAgent": {
         "status": "no_verified_change",
         "newClusters": 0,
         "evidence": [
-          "https://arxiv.org/abs/2611.26613"
+          "https://arxiv.org/abs/2611.29338",
+          "https://sa.catapult.org.uk/news/satellite-applications-catapult-to-test-autonomous-robotics-on-the-international-space-station/"
         ]
       },
       "EmbodiedLargeModels": {
-        "status": "updated",
-        "newClusters": 1,
+        "status": "no_verified_change",
+        "newClusters": 0,
         "evidence": [
-          "https://github.com/huggingface/lerobot/commit/cc69168f28410da7654e0f81381dec2efb1bb5bb"
-        ],
-        "scope": "mixed-supervision training metrics only"
+          "https://developers.openai.com/api/docs/models/gpt-6-astra",
+          "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+          "https://platform.qianwenai.com/docs/changelog/models"
+        ]
       }
     },
-    "deduplicatedTrackClusters": 1,
+    "deduplicatedTrackClusters": 0,
     "lineages": {
       "StanfordVL": "updated",
       "WorldLabs": "no_verified_change",
@@ -526,30 +554,13 @@
     "verifiedJobCount": 0,
     "verifiedInterviewCount": 0,
     "curriculumChanged": false,
-    "summary": "严格24小时核实5项技术簇（6个提交）：StanfordVL渲染/环境迁移与姿态差修复、Isaac Lab主动注视、ACT dtype及VLA分项日志。Agent无已验证新增；大模型训练工程1项，非新模型。",
+    "summary": "严格24小时精选3项工程簇：StanfordVL Newton测试/位姿语义，LeRobot关节仿射与样本加权器解包；具身Agent和具身大模型均无已验证新增。",
     "limitations": [
-      "11/11 commit queries and 10/11 release queries succeeded; lingbot-vla release connection closed. Default branch and latest 5 releases only.",
-      "All upstream GPU/simulator tests only read, not executed. Local original teaching fixtures separately tested.",
-      "Sandbox DNS failed; authorized networking restored source synchronization and GitHub queries.",
-      "Window gap 2026-11-23T14:02:42Z to15:04:00Z checked, no commits/releases."
-    ],
-    "historicalCatchups": [
-      {
-        "title": "AgentRoboCritic",
-        "url": "https://arxiv.org/abs/2611.26613",
-        "version": "v1",
-        "publishedAt": "2026-11-19T18:57:25Z",
-        "countedInStrictWindow": false,
-        "decision": "12月失败诊断与评测候选，全文待复读。"
-      },
-      {
-        "title": "Motion Mamba2.0",
-        "url": "https://arxiv.org/abs/2611.29897",
-        "version": "v1",
-        "publishedAt": "2026-11-23T01:51:57Z",
-        "countedInStrictWindow": false,
-        "decision": "部署、时序记忆候选，未复现，不按今日媒体重计。"
-      }
+      "11/11 default-branch commit queries and 11/11 latest-five-release queries succeeded; not exhaustive.",
+      "Three selected commits reviewed in relevant implementation and test sections; other IsaacLab candidates not counted.",
+      "Upstream simulator/GPU and multi-GPU tests not executed.",
+      "nanoAstra v1 original 2026-11-22T09:15:32Z outside window; historical reading candidate only.",
+      "Job refresh/repost dates not treated as employer original publication."
     ]
   }
 }
