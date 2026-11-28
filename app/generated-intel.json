@@ -1,8 +1,34 @@
 {
-  "updatedAt": "2026-11-27T23:00:00+08:00",
+  "updatedAt": "2026-11-28T22:10:00+08:00",
   "status": "updated",
-  "summary": "严格24小时核实2个工程簇：LeRobot离线编码背压、RoboRSI官方GGUF可用；Agent与大模型各1，专项合并1。双团队无已验证新增。",
+  "summary": "核实2项工程更新：EnvHub任务透传与深度skew修复；Agent、大模型专项及双团队均无已验证新增。",
   "items": [
+    {
+      "type": "research",
+      "title": "EnvHub本地与服务端统一传入请求任务",
+      "source": "Hugging Face / LeRobot开源社区",
+      "publishedAt": "2026-11-27T15:53:00Z",
+      "commitSha": "3a42b4af3f36a239b1b327388f62eb36f8c6ce75",
+      "url": "https://github.com/huggingface/lerobot/commit/3a42b4af3f36a239b1b327388f62eb36f8c6ce75",
+      "signals": [
+        "HubEnvConfig.sim_settings将task原串传入仓库，make_env先用请求列表首suite描述环境，再建立请求的各组；LocalVectorEnv对未知suite明确报错。served客户端已有服务端源仓库，因此不再要求hub_path，本地仍要求。",
+        "作者新增任务透传、只构建请求suite、多个suite延迟构建、非法suite及served免hub_path测试；本轮实读全部5文件差异，未运行上游仿真。不将配置修复当模型性能提升。"
+      ],
+      "decision": "12/3奖励输入契约延伸：保存任务身份、相机schema和奖励版本；12月评测复查本地/远端任务选择一致性。"
+    },
+    {
+      "type": "research",
+      "title": "Isaac Lab深度换算纳入相机内参skew",
+      "source": "NVIDIA / Isaac Lab贡献者",
+      "publishedAt": "2026-11-28T00:12:05Z",
+      "commitSha": "5a9126d35450acb1887828b3c12bb92bf5827a0f",
+      "url": "https://github.com/isaac-sim/IsaacLab/commit/5a9126d35450acb1887828b3c12bb92bf5827a0f",
+      "signals": [
+        "orthogonalize_perspective_depth先求y=(v-cy)/fy，再求x=(u-cx-skew*y)/fx，使用depth/sqrt(1+x²+y²)将沿射线range换为法向深度；原式忽略K[0,1]。",
+        "新增CPU float64两相机测试，含非零和零skew，以numpy.linalg.solve(K,pixel)恢复射线为独立预期；实读全部4文件差异。未启动Isaac Sim或执行上游测试，不外推为机器人成功率提升。"
+      ],
+      "decision": "毕业项目相机/深度语义回归：记录K、坐标与depth定义；当前奖励课只借其说明输入版本会影响判定，不更改历史课程。"
+    },
     {
       "type": "research",
       "title": "LeRobot离线视频转换可等待队列而不丢帧",
@@ -331,6 +357,39 @@
     }
   ],
   "auditReview": {
+    "windowStart": "2026-11-27T22:10:00+08:00",
+    "windowEnd": "2026-11-28T22:10:00+08:00",
+    "reviewedAt": "2026-11-28T22:10:00+08:00",
+    "verifiedTechnicalClusters": 2,
+    "researchTracks": {
+      "EmbodiedAgent": {
+        "status": "no_verified_change",
+        "newClusters": 0
+      },
+      "EmbodiedLargeModels": {
+        "status": "no_verified_change",
+        "newClusters": 0
+      }
+    },
+    "deduplicatedTrackClusters": 0,
+    "lineages": {
+      "StanfordVL": "no_verified_change",
+      "WorldLabs": "no_verified_change",
+      "AMI": "no_verified_change",
+      "MetaHistorical": "no_verified_change"
+    },
+    "verifiedJobCount": 0,
+    "verifiedInterviewCount": 0,
+    "curriculumChanged": false,
+    "summary": "核实2项工程更新：EnvHub任务透传与深度skew修复；Agent、大模型专项及双团队均无已验证新增。",
+    "limitations": [
+      "12 default-branch commit pages (100 maximum) and 5 latest releases per repository; not exhaustive across branches or worldwide.",
+      "LeRobot 712d75a8 and previously seen IsaacLab 86cf907 candidates not fully reviewed, not counted.",
+      "No upstream simulator, GPU service, model inference or hardware execution.",
+      "截点前24/24端点成功；22:10截点后复核21/24成功，StanfordVL/BEHAVIOR-1K、facebookresearch/jepa-wms及Robbyant/lingbot-vla的release端点重试仍403限流；最后数分钟release覆盖不完整，不能声称穷尽无新增。"
+    ]
+  },
+  "previousAuditReview": {
     "windowStart": "2026-11-26T23:00:00+08:00",
     "windowEnd": "2026-11-27T23:00:00+08:00",
     "reviewedAt": "2026-11-27T23:00:00+08:00",
@@ -369,48 +428,6 @@
       "50 minute interval after previous cutoff outside strict window; not claimed covered.",
       "IsaacLab candidates not fully reviewed and not counted.",
       "No upstream GPU, simulator, encoder or model service execution."
-    ]
-  },
-  "previousAuditReview": {
-    "windowStart": "2026-11-25T22:10:00+08:00",
-    "windowEnd": "2026-11-26T22:10:00+08:00",
-    "reviewedAt": "2026-11-26T22:10:00+08:00",
-    "verifiedTechnicalClusters": 3,
-    "researchTracks": {
-      "EmbodiedAgent": {
-        "status": "updated",
-        "newClusters": 1,
-        "evidence": [
-          "https://github.com/OpenSenseNova/SenseNova-RoboRSI/commit/4b71539e30c8ba450bb770f7fb7573690944daf7"
-        ],
-        "scope": "RoboDojo reproducibility and budget enforcement; not new robot performance"
-      },
-      "EmbodiedLargeModels": {
-        "status": "updated",
-        "newClusters": 2,
-        "evidence": [
-          "https://github.com/OpenSenseNova/SenseNova-RoboRSI/commit/4b71539e30c8ba450bb770f7fb7573690944daf7",
-          "https://github.com/isaac-sim/IsaacLab/commit/92ecbeeb428fb50b242651d747be0fe3bcef6d4e"
-        ],
-        "scope": "27B agent evaluation and pi0.5 simulation integration"
-      }
-    },
-    "deduplicatedTrackClusters": 2,
-    "lineages": {
-      "StanfordVL": "no_verified_change",
-      "WorldLabs": "no_verified_change",
-      "AMI": "no_verified_change",
-      "MetaHistorical": "no_verified_change"
-    },
-    "verifiedJobCount": 0,
-    "verifiedInterviewCount": 0,
-    "curriculumChanged": false,
-    "summary": "严格24小时核实3个工程簇：RoboRSI的RoboDojo复现与CCI预算、π0.5桌面评测、RLinf回放修复；Agent新增1、大模型新增2，双标合并去重2。",
-    "limitations": [
-      "11/11 default-branch commit and 11/11 latest-five-release queries succeeded after retries; not exhaustive.",
-      "Selected implementation patches read, upstream GPU/simulator/training tests not executed.",
-      "RoboRSI weights SHA48be9e0 original Nov23; Nov25 author blog not a new model release.",
-      "Hangzhou university recruiting event has dated announcement but no complete new employer JD."
     ]
   },
   "earlierSameDayAuditReview": {
@@ -582,29 +599,21 @@
     "curriculumChanged": false
   },
   "currentAudit": {
-    "windowStart": "2026-11-26T23:00:00+08:00",
-    "windowEnd": "2026-11-27T23:00:00+08:00",
-    "reviewedAt": "2026-11-27T23:00:00+08:00",
+    "windowStart": "2026-11-27T22:10:00+08:00",
+    "windowEnd": "2026-11-28T22:10:00+08:00",
+    "reviewedAt": "2026-11-28T22:10:00+08:00",
     "verifiedTechnicalClusters": 2,
     "researchTracks": {
       "EmbodiedAgent": {
-        "status": "updated",
-        "newClusters": 1,
-        "evidence": [
-          "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B-GGUF/commit/a3221a9714c737393264dcf57643dbe325444bfd"
-        ],
-        "scope": "Official quantized deployment artifact; no new robot performance"
+        "status": "no_verified_change",
+        "newClusters": 0
       },
       "EmbodiedLargeModels": {
-        "status": "updated",
-        "newClusters": 1,
-        "evidence": [
-          "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B-GGUF/commit/a3221a9714c737393264dcf57643dbe325444bfd"
-        ],
-        "scope": "Official quantized deployment artifact; no new robot performance"
+        "status": "no_verified_change",
+        "newClusters": 0
       }
     },
-    "deduplicatedTrackClusters": 1,
+    "deduplicatedTrackClusters": 0,
     "lineages": {
       "StanfordVL": "no_verified_change",
       "WorldLabs": "no_verified_change",
@@ -614,12 +623,12 @@
     "verifiedJobCount": 0,
     "verifiedInterviewCount": 0,
     "curriculumChanged": false,
-    "summary": "严格24小时核实2个工程簇：LeRobot离线编码背压、RoboRSI官方GGUF可用；Agent与大模型各1，专项合并1。双团队无已验证新增。",
+    "summary": "核实2项工程更新：EnvHub任务透传与深度skew修复；Agent、大模型专项及双团队均无已验证新增。",
     "limitations": [
-      "12 default-branch and latest-five-release queries completed after correcting DAGroup repository spelling; non-exhaustive.",
-      "50 minute interval after previous cutoff outside strict window; not claimed covered.",
-      "IsaacLab candidates not fully reviewed and not counted.",
-      "No upstream GPU, simulator, encoder or model service execution."
+      "12 default-branch commit pages (100 maximum) and 5 latest releases per repository; not exhaustive across branches or worldwide.",
+      "LeRobot 712d75a8 and previously seen IsaacLab 86cf907 candidates not fully reviewed, not counted.",
+      "No upstream simulator, GPU service, model inference or hardware execution.",
+      "截点前24/24端点成功；22:10截点后复核21/24成功，StanfordVL/BEHAVIOR-1K、facebookresearch/jepa-wms及Robbyant/lingbot-vla的release端点重试仍403限流；最后数分钟release覆盖不完整，不能声称穷尽无新增。"
     ]
   }
 }

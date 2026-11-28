@@ -1,4 +1,5 @@
 import { day93 } from './2026-12-02';
+import { day94 } from './2026-12-03';
 import { day92 } from './2026-12-01';
 import { day91 } from './2026-11-30';
 import { day90 } from './2026-11-29';
@@ -190,4 +191,5 @@ export const authoredDays: Record<string, AuthoredDay> = {
   '2026-11-30': day91,
   '2026-12-01': day92,
   '2026-12-02': day93,
+  '2026-12-03': day94,
 };
