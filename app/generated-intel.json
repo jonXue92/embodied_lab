@@ -1,8 +1,21 @@
 {
-  "updatedAt": "2026-11-28T22:10:00+08:00",
+  "updatedAt": "2026-11-29T23:40:00+08:00",
   "status": "updated",
-  "summary": "核实2项工程更新：EnvHub任务透传与深度skew修复；Agent、大模型专项及双团队均无已验证新增。",
+  "summary": "核实1簇LingBot-Map2内存工程更新；Agent、大模型专项与双团队均无已验证新增。",
   "items": [
+    {
+      "type": "research",
+      "title": "LingBot-Map 2.0流式演示新增CPU KV卸载",
+      "source": "Robbyant / 蚂蚁灵波",
+      "publishedAt": "2026-11-29T00:59:00Z",
+      "commitSha": "603cbfb6ef8d18d35d900eea87df63a7adbfe1bc",
+      "url": "https://github.com/Robbyant/lingbot-map-v2/commit/603cbfb6ef8d18d35d900eea87df63a7adbfe1bc",
+      "signals": [
+        "demo可用CUDA显存小于10GiB时自动低显存：CPU驻留KV、逐层搬到共用GPU缓冲，关闭compile；深度按1帧分块、backbone Linear/Conv2d用BF16。仍保留每帧相机位姿与dense depth，非抽帧省略推理。",
+        "实读全部7文件差异；CPU池优先pinned、失败回退普通内存，页容量也被收紧，viewer反投影改float32并及时清理中间数组。未运行上游CUDA/FlashInfer、未测速度或几何误差；不能据代码声称显存峰值或低延迟实测。"
+      ],
+      "decision": "12/4接管成本延伸：卸载可节省显存但传输延迟须实测；12月毕业项目复查内存、动作时效及接管确认。"
+    },
     {
       "type": "research",
       "title": "EnvHub本地与服务端统一传入请求任务",
@@ -357,6 +370,39 @@
     }
   ],
   "auditReview": {
+    "windowStart": "2026-11-28T23:40:00+08:00",
+    "windowEnd": "2026-11-29T23:40:00+08:00",
+    "reviewedAt": "2026-11-29T23:40:00+08:00",
+    "verifiedTechnicalClusters": 1,
+    "researchTracks": {
+      "EmbodiedAgent": {
+        "status": "no_verified_change",
+        "newClusters": 0
+      },
+      "EmbodiedLargeModels": {
+        "status": "no_verified_change",
+        "newClusters": 0
+      }
+    },
+    "deduplicatedTrackClusters": 0,
+    "lineages": {
+      "StanfordVL": "no_verified_change",
+      "WorldLabs": "no_verified_change",
+      "AMI": "no_verified_change",
+      "MetaHistorical": "no_verified_change"
+    },
+    "verifiedJobCount": 0,
+    "verifiedInterviewCount": 0,
+    "curriculumChanged": false,
+    "summary": "核实1簇LingBot-Map2内存工程更新；Agent、大模型专项与双团队均无已验证新增。",
+    "limitations": [
+      "Strict 24h window begins 90 minutes after prior cutoff; gap explicitly not covered.",
+      "12 repositories: default branch <=100 commits and <=5 latest releases; 24 endpoints succeeded; not worldwide/all branches exhaustive.",
+      "LingBot-Map2/Navi extra histories reviewed; initial release and README dates differ, not counted as new release today.",
+      "No upstream model, GPU, interactive simulator or physical hardware execution."
+    ]
+  },
+  "previousAuditReview": {
     "windowStart": "2026-11-27T22:10:00+08:00",
     "windowEnd": "2026-11-28T22:10:00+08:00",
     "reviewedAt": "2026-11-28T22:10:00+08:00",
@@ -387,47 +433,6 @@
       "LeRobot 712d75a8 and previously seen IsaacLab 86cf907 candidates not fully reviewed, not counted.",
       "No upstream simulator, GPU service, model inference or hardware execution.",
       "截点前24/24端点成功；22:10截点后复核21/24成功，StanfordVL/BEHAVIOR-1K、facebookresearch/jepa-wms及Robbyant/lingbot-vla的release端点重试仍403限流；最后数分钟release覆盖不完整，不能声称穷尽无新增。"
-    ]
-  },
-  "previousAuditReview": {
-    "windowStart": "2026-11-26T23:00:00+08:00",
-    "windowEnd": "2026-11-27T23:00:00+08:00",
-    "reviewedAt": "2026-11-27T23:00:00+08:00",
-    "verifiedTechnicalClusters": 2,
-    "researchTracks": {
-      "EmbodiedAgent": {
-        "status": "updated",
-        "newClusters": 1,
-        "evidence": [
-          "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B-GGUF/commit/a3221a9714c737393264dcf57643dbe325444bfd"
-        ],
-        "scope": "Official quantized deployment artifact; no new robot performance"
-      },
-      "EmbodiedLargeModels": {
-        "status": "updated",
-        "newClusters": 1,
-        "evidence": [
-          "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B-GGUF/commit/a3221a9714c737393264dcf57643dbe325444bfd"
-        ],
-        "scope": "Official quantized deployment artifact; no new robot performance"
-      }
-    },
-    "deduplicatedTrackClusters": 1,
-    "lineages": {
-      "StanfordVL": "no_verified_change",
-      "WorldLabs": "no_verified_change",
-      "AMI": "no_verified_change",
-      "MetaHistorical": "no_verified_change"
-    },
-    "verifiedJobCount": 0,
-    "verifiedInterviewCount": 0,
-    "curriculumChanged": false,
-    "summary": "严格24小时核实2个工程簇：LeRobot离线编码背压、RoboRSI官方GGUF可用；Agent与大模型各1，专项合并1。双团队无已验证新增。",
-    "limitations": [
-      "12 default-branch and latest-five-release queries completed after correcting DAGroup repository spelling; non-exhaustive.",
-      "50 minute interval after previous cutoff outside strict window; not claimed covered.",
-      "IsaacLab candidates not fully reviewed and not counted.",
-      "No upstream GPU, simulator, encoder or model service execution."
     ]
   },
   "earlierSameDayAuditReview": {
@@ -599,10 +604,10 @@
     "curriculumChanged": false
   },
   "currentAudit": {
-    "windowStart": "2026-11-27T22:10:00+08:00",
-    "windowEnd": "2026-11-28T22:10:00+08:00",
-    "reviewedAt": "2026-11-28T22:10:00+08:00",
-    "verifiedTechnicalClusters": 2,
+    "windowStart": "2026-11-28T23:40:00+08:00",
+    "windowEnd": "2026-11-29T23:40:00+08:00",
+    "reviewedAt": "2026-11-29T23:40:00+08:00",
+    "verifiedTechnicalClusters": 1,
     "researchTracks": {
       "EmbodiedAgent": {
         "status": "no_verified_change",
@@ -623,12 +628,12 @@
     "verifiedJobCount": 0,
     "verifiedInterviewCount": 0,
     "curriculumChanged": false,
-    "summary": "核实2项工程更新：EnvHub任务透传与深度skew修复；Agent、大模型专项及双团队均无已验证新增。",
+    "summary": "核实1簇LingBot-Map2内存工程更新；Agent、大模型专项与双团队均无已验证新增。",
     "limitations": [
-      "12 default-branch commit pages (100 maximum) and 5 latest releases per repository; not exhaustive across branches or worldwide.",
-      "LeRobot 712d75a8 and previously seen IsaacLab 86cf907 candidates not fully reviewed, not counted.",
-      "No upstream simulator, GPU service, model inference or hardware execution.",
-      "截点前24/24端点成功；22:10截点后复核21/24成功，StanfordVL/BEHAVIOR-1K、facebookresearch/jepa-wms及Robbyant/lingbot-vla的release端点重试仍403限流；最后数分钟release覆盖不完整，不能声称穷尽无新增。"
+      "Strict 24h window begins 90 minutes after prior cutoff; gap explicitly not covered.",
+      "12 repositories: default branch <=100 commits and <=5 latest releases; 24 endpoints succeeded; not worldwide/all branches exhaustive.",
+      "LingBot-Map2/Navi extra histories reviewed; initial release and README dates differ, not counted as new release today.",
+      "No upstream model, GPU, interactive simulator or physical hardware execution."
     ]
   }
 }
