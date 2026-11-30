@@ -1,8 +1,34 @@
 {
-  "updatedAt": "2026-11-29T23:40:00+08:00",
+  "updatedAt": "2026-11-30T23:35:00+08:00",
   "status": "updated",
-  "summary": "核实1簇LingBot-Map2内存工程更新；Agent、大模型专项与双团队均无已验证新增。",
+  "summary": "核实2簇仿真工程更新；Agent、大模型专项及双团队均无已验证新增。",
   "items": [
+    {
+      "type": "research",
+      "title": "LeRobot EnvHub支持仓库自带仿真镜像",
+      "source": "Hugging Face / LeRobot开源社区",
+      "publishedAt": "2026-11-30T14:39:04Z",
+      "commitSha": "aa2cdaeffedf0919f8a9e3ca26fa21d5fdbb3cea",
+      "signals": [
+        "run_in_docker在存在envhub.Dockerfile时先构建仿真镜像，再叠加匹配当前checkout的server。继承镜像USER、WORKDIR和ENTRYPOINT；VIRTUAL_ENV必填，已装包按约束保留，版本不兼容则构建失败。",
+        "实读全部7文件差异，包括mock构建顺序/执行用户测试、依赖范围测试及CI最小镜像构建。未运行Docker或交互仿真，非新模型/Agent成绩。"
+      ],
+      "decision": "12/5异步系统延伸：策略身份之外还应固定actor/learner接口、镜像与依赖；毕业项目复查仿真后端一致性。",
+      "url": "https://github.com/huggingface/lerobot/commit/aa2cdaeffedf0919f8a9e3ca26fa21d5fdbb3cea"
+    },
+    {
+      "type": "research",
+      "title": "Isaac Lab Newton按过滤对象并行滚动力历史",
+      "source": "NVIDIA / Isaac Lab贡献者",
+      "publishedAt": "2026-11-30T13:51:30Z",
+      "commitSha": "121fc811346b7a72008a134b7061770fe296a467",
+      "signals": [
+        "contact sensor kernel从(env,sensor)扩到(env,sensor,filter)，各线程滚动自身filter的force/normal/friction矩阵历史；只有f=0更新总力和air/contact计时，零filter仍启动一个线程。",
+        "实读全部4文件差异，测试launch维度同步更新；changelog约4倍为作者自接触场景主张，无完整本轮硬件/基准核验，不作实测速度结论。未运行Warp/GPU仿真。"
+      ],
+      "decision": "12月安全与监控延伸：力矩阵轴、历史新旧顺序、mask和接触计时要回归；工程性能改善不等于控制成功率改善。",
+      "url": "https://github.com/isaac-sim/IsaacLab/commit/121fc811346b7a72008a134b7061770fe296a467"
+    },
     {
       "type": "research",
       "title": "LingBot-Map 2.0流式演示新增CPU KV卸载",
@@ -370,6 +396,39 @@
     }
   ],
   "auditReview": {
+    "windowStart": "2026-11-29T23:35:00+08:00",
+    "windowEnd": "2026-11-30T23:35:00+08:00",
+    "reviewedAt": "2026-11-30T23:35:00+08:00",
+    "verifiedTechnicalClusters": 2,
+    "researchTracks": {
+      "EmbodiedAgent": {
+        "status": "no_verified_change",
+        "newClusters": 0
+      },
+      "EmbodiedLargeModels": {
+        "status": "no_verified_change",
+        "newClusters": 0
+      }
+    },
+    "deduplicatedTrackClusters": 0,
+    "lineages": {
+      "StanfordVL": "no_verified_change",
+      "WorldLabs": "no_verified_change",
+      "AMI": "no_verified_change",
+      "MetaHistorical": "no_verified_change"
+    },
+    "verifiedJobCount": 0,
+    "verifiedInterviewCount": 0,
+    "curriculumChanged": false,
+    "summary": "核实2簇仿真工程更新；Agent、大模型专项及双团队均无已验证新增。",
+    "limitations": [
+      "Window overlaps prior cutoff by 5 minutes. 12 repositories default branch <=100 commits/recent <=5 releases; 24 endpoints succeeded, not all branches/worldwide exhaustive.",
+      "ForceHarness v1 and latest default commit are outside window and already archived 11/19; not recounted.",
+      "Other 3 IsaacLab candidates not fully reviewed, excluded from selected count.",
+      "No upstream Docker/GPU/simulator/physical robot tests."
+    ]
+  },
+  "previousAuditReview": {
     "windowStart": "2026-11-28T23:40:00+08:00",
     "windowEnd": "2026-11-29T23:40:00+08:00",
     "reviewedAt": "2026-11-29T23:40:00+08:00",
@@ -400,39 +459,6 @@
       "12 repositories: default branch <=100 commits and <=5 latest releases; 24 endpoints succeeded; not worldwide/all branches exhaustive.",
       "LingBot-Map2/Navi extra histories reviewed; initial release and README dates differ, not counted as new release today.",
       "No upstream model, GPU, interactive simulator or physical hardware execution."
-    ]
-  },
-  "previousAuditReview": {
-    "windowStart": "2026-11-27T22:10:00+08:00",
-    "windowEnd": "2026-11-28T22:10:00+08:00",
-    "reviewedAt": "2026-11-28T22:10:00+08:00",
-    "verifiedTechnicalClusters": 2,
-    "researchTracks": {
-      "EmbodiedAgent": {
-        "status": "no_verified_change",
-        "newClusters": 0
-      },
-      "EmbodiedLargeModels": {
-        "status": "no_verified_change",
-        "newClusters": 0
-      }
-    },
-    "deduplicatedTrackClusters": 0,
-    "lineages": {
-      "StanfordVL": "no_verified_change",
-      "WorldLabs": "no_verified_change",
-      "AMI": "no_verified_change",
-      "MetaHistorical": "no_verified_change"
-    },
-    "verifiedJobCount": 0,
-    "verifiedInterviewCount": 0,
-    "curriculumChanged": false,
-    "summary": "核实2项工程更新：EnvHub任务透传与深度skew修复；Agent、大模型专项及双团队均无已验证新增。",
-    "limitations": [
-      "12 default-branch commit pages (100 maximum) and 5 latest releases per repository; not exhaustive across branches or worldwide.",
-      "LeRobot 712d75a8 and previously seen IsaacLab 86cf907 candidates not fully reviewed, not counted.",
-      "No upstream simulator, GPU service, model inference or hardware execution.",
-      "截点前24/24端点成功；22:10截点后复核21/24成功，StanfordVL/BEHAVIOR-1K、facebookresearch/jepa-wms及Robbyant/lingbot-vla的release端点重试仍403限流；最后数分钟release覆盖不完整，不能声称穷尽无新增。"
     ]
   },
   "earlierSameDayAuditReview": {
@@ -604,10 +630,10 @@
     "curriculumChanged": false
   },
   "currentAudit": {
-    "windowStart": "2026-11-28T23:40:00+08:00",
-    "windowEnd": "2026-11-29T23:40:00+08:00",
-    "reviewedAt": "2026-11-29T23:40:00+08:00",
-    "verifiedTechnicalClusters": 1,
+    "windowStart": "2026-11-29T23:35:00+08:00",
+    "windowEnd": "2026-11-30T23:35:00+08:00",
+    "reviewedAt": "2026-11-30T23:35:00+08:00",
+    "verifiedTechnicalClusters": 2,
     "researchTracks": {
       "EmbodiedAgent": {
         "status": "no_verified_change",
@@ -628,12 +654,12 @@
     "verifiedJobCount": 0,
     "verifiedInterviewCount": 0,
     "curriculumChanged": false,
-    "summary": "核实1簇LingBot-Map2内存工程更新；Agent、大模型专项与双团队均无已验证新增。",
+    "summary": "核实2簇仿真工程更新；Agent、大模型专项及双团队均无已验证新增。",
     "limitations": [
-      "Strict 24h window begins 90 minutes after prior cutoff; gap explicitly not covered.",
-      "12 repositories: default branch <=100 commits and <=5 latest releases; 24 endpoints succeeded; not worldwide/all branches exhaustive.",
-      "LingBot-Map2/Navi extra histories reviewed; initial release and README dates differ, not counted as new release today.",
-      "No upstream model, GPU, interactive simulator or physical hardware execution."
+      "Window overlaps prior cutoff by 5 minutes. 12 repositories default branch <=100 commits/recent <=5 releases; 24 endpoints succeeded, not all branches/worldwide exhaustive.",
+      "ForceHarness v1 and latest default commit are outside window and already archived 11/19; not recounted.",
+      "Other 3 IsaacLab candidates not fully reviewed, excluded from selected count.",
+      "No upstream Docker/GPU/simulator/physical robot tests."
     ]
   }
 }
