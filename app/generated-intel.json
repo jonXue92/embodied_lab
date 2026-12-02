@@ -1,8 +1,34 @@
 {
-  "updatedAt": "2026-12-01T22:15:00+08:00",
+  "updatedAt": "2026-12-02T21:40:00+08:00",
   "status": "updated",
-  "summary": "核实RoMA论文与StanfordVL后端2簇；Agent/大模型各1簇、合并1；World Labs与LeCun线无已验证新增。",
+  "summary": "核实2簇训练/仿真工程更新；Agent与大模型无严格窗内已验证新增，Skild公告时间待核。",
   "items": [
+    {
+      "type": "research",
+      "title": "RA-BC修正跨数据并行rank的全局权重归一化",
+      "source": "Hugging Face / LeRobot",
+      "publishedAt": "2026-12-02T03:34:32Z",
+      "commitSha": "3c3b04281cfd5caad30f9c4431bfbd25f98ae166",
+      "url": "https://github.com/huggingface/lerobot/commit/3c3b04281cfd5caad30f9c4431bfbd25f98ae166",
+      "signals": [
+        "RABCWeights归并原始权重和、样本数与有索引样本数，所有rank参加；update_policy用全局权重分母，乘进程数抵消DDP/FSDP平均梯度。",
+        "实读全部4文件差异，CPU/Gloo作者测试含缺index、不等批、零权重与梯度累积对照；未执行上游分布式测试，不宣称机器人成功率提升。"
+      ],
+      "decision": "12/8起RECAP/加权后训练延伸：固定权重与采样语义，不能把多卡分片差异当算法收益；本次不改总纲。"
+    },
+    {
+      "type": "research",
+      "title": "StanfordVL Newton增加粒子与流体后端接口",
+      "source": "StanfordVL / BEHAVIOR-1K",
+      "publishedAt": "2026-12-01T16:36:38Z",
+      "commitSha": "446a3c69fc8d093efc8b2dce319e8abce576167c",
+      "url": "https://github.com/StanfordVL/BEHAVIOR-1K/commit/446a3c69fc8d093efc8b2dce319e8abce576167c",
+      "signals": [
+        "确认ParticleInstancer后端抽象、Newton流体状态与延迟重建路径，SolverImplicitMPM配置及粒子材质分支；CI新增Newton系统/transition规则测试入口。",
+        "该提交19文件，重点核读base序列化接口、micro_particle_system部分与Newton创建/重建/MPM/材质路径及CI，未全审19文件或执行GPU/流体测试；只验收上述接口级变化，不推断与PhysX精度等价或真机性能。"
+      ],
+      "decision": "12/7安全评审选读：状态恢复与接口兼容应分项核验，流体能力不能自动当作安全保障；归StanfordVL，不归World Labs。"
+    },
     {
       "type": "research",
       "title": "RoMA：编码智能体生成环境，后训练VLM执行几何原语",
@@ -422,6 +448,39 @@
     }
   ],
   "auditReview": {
+    "windowStart": "2026-12-01T21:40:00+08:00",
+    "windowEnd": "2026-12-02T21:40:00+08:00",
+    "reviewedAt": "2026-12-02T21:40:00+08:00",
+    "verifiedTechnicalClusters": 2,
+    "researchTracks": {
+      "EmbodiedAgent": {
+        "status": "no_verified_change",
+        "newClusters": 0
+      },
+      "EmbodiedLargeModels": {
+        "status": "no_verified_change",
+        "newClusters": 0
+      }
+    },
+    "deduplicatedTrackClusters": 0,
+    "lineages": {
+      "StanfordVL": "verified_change",
+      "WorldLabs": "no_verified_change",
+      "AMI": "no_verified_change",
+      "MetaHistorical": "no_verified_change"
+    },
+    "verifiedJobCount": 0,
+    "verifiedInterviewCount": 0,
+    "curriculumChanged": false,
+    "summary": "核实2簇训练/仿真工程更新；Agent与大模型无严格窗内已验证新增，Skild公告时间待核。",
+    "limitations": [
+      "Window overlaps prior cutoff by 35 minutes; 12 default repos <=100 commits and <=5 releases, 24 endpoints succeeded.",
+      "Skild original Dec 1 date has no exact time/timezone; not counted in strict 24h.",
+      "Stanford 19-file update reviewed at scoped interface level, not all tests; other candidates excluded.",
+      "RoMA paper previously counted; README/assets availability only, no policy implementation verified."
+    ]
+  },
+  "previousAuditReview": {
     "windowStart": "2026-11-30T22:15:00+08:00",
     "windowEnd": "2026-12-01T22:15:00+08:00",
     "reviewedAt": "2026-12-01T22:15:00+08:00",
@@ -458,39 +517,6 @@
       "RoMA paper verified; project page 404, GitHub empty, HF inaccessible; exact Qwen backbone checkpoint availability not independently verified.",
       "IsaacLab candidate patches not fully reviewed, excluded; not globally exhaustive.",
       "No upstream simulator/GPU/device execution or visual page QA."
-    ]
-  },
-  "previousAuditReview": {
-    "windowStart": "2026-11-29T23:35:00+08:00",
-    "windowEnd": "2026-11-30T23:35:00+08:00",
-    "reviewedAt": "2026-11-30T23:35:00+08:00",
-    "verifiedTechnicalClusters": 2,
-    "researchTracks": {
-      "EmbodiedAgent": {
-        "status": "no_verified_change",
-        "newClusters": 0
-      },
-      "EmbodiedLargeModels": {
-        "status": "no_verified_change",
-        "newClusters": 0
-      }
-    },
-    "deduplicatedTrackClusters": 0,
-    "lineages": {
-      "StanfordVL": "no_verified_change",
-      "WorldLabs": "no_verified_change",
-      "AMI": "no_verified_change",
-      "MetaHistorical": "no_verified_change"
-    },
-    "verifiedJobCount": 0,
-    "verifiedInterviewCount": 0,
-    "curriculumChanged": false,
-    "summary": "核实2簇仿真工程更新；Agent、大模型专项及双团队均无已验证新增。",
-    "limitations": [
-      "Window overlaps prior cutoff by 5 minutes. 12 repositories default branch <=100 commits/recent <=5 releases; 24 endpoints succeeded, not all branches/worldwide exhaustive.",
-      "ForceHarness v1 and latest default commit are outside window and already archived 11/19; not recounted.",
-      "Other 3 IsaacLab candidates not fully reviewed, excluded from selected count.",
-      "No upstream Docker/GPU/simulator/physical robot tests."
     ]
   },
   "earlierSameDayAuditReview": {
@@ -662,27 +688,21 @@
     "curriculumChanged": false
   },
   "currentAudit": {
-    "windowStart": "2026-11-30T22:15:00+08:00",
-    "windowEnd": "2026-12-01T22:15:00+08:00",
-    "reviewedAt": "2026-12-01T22:15:00+08:00",
+    "windowStart": "2026-12-01T21:40:00+08:00",
+    "windowEnd": "2026-12-02T21:40:00+08:00",
+    "reviewedAt": "2026-12-02T21:40:00+08:00",
     "verifiedTechnicalClusters": 2,
     "researchTracks": {
       "EmbodiedAgent": {
-        "status": "verified_change",
-        "newClusters": 1,
-        "urls": [
-          "https://arxiv.org/abs/2611.41797v1"
-        ]
+        "status": "no_verified_change",
+        "newClusters": 0
       },
       "EmbodiedLargeModels": {
-        "status": "verified_change",
-        "newClusters": 1,
-        "urls": [
-          "https://arxiv.org/abs/2611.41797v1"
-        ]
+        "status": "no_verified_change",
+        "newClusters": 0
       }
     },
-    "deduplicatedTrackClusters": 1,
+    "deduplicatedTrackClusters": 0,
     "lineages": {
       "StanfordVL": "verified_change",
       "WorldLabs": "no_verified_change",
@@ -692,12 +712,12 @@
     "verifiedJobCount": 0,
     "verifiedInterviewCount": 0,
     "curriculumChanged": false,
-    "summary": "核实RoMA论文与StanfordVL后端2簇；Agent/大模型各1簇、合并1；World Labs与LeCun线无已验证新增。",
+    "summary": "核实2簇训练/仿真工程更新；Agent与大模型无严格窗内已验证新增，Skild公告时间待核。",
     "limitations": [
-      "Window overlaps prior cutoff by 80 minutes; 12 repos default <=100 commits and recent <=5 releases, 24 endpoints succeeded after three retries.",
-      "RoMA paper verified; project page 404, GitHub empty, HF inaccessible; exact Qwen backbone checkpoint availability not independently verified.",
-      "IsaacLab candidate patches not fully reviewed, excluded; not globally exhaustive.",
-      "No upstream simulator/GPU/device execution or visual page QA."
+      "Window overlaps prior cutoff by 35 minutes; 12 default repos <=100 commits and <=5 releases, 24 endpoints succeeded.",
+      "Skild original Dec 1 date has no exact time/timezone; not counted in strict 24h.",
+      "Stanford 19-file update reviewed at scoped interface level, not all tests; other candidates excluded.",
+      "RoMA paper previously counted; README/assets availability only, no policy implementation verified."
     ]
   }
 }
