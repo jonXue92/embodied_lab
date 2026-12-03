@@ -1,8 +1,21 @@
 {
-  "updatedAt": "2026-12-02T21:40:00+08:00",
+  "updatedAt": "2026-12-03T21:30:00+08:00",
   "status": "updated",
-  "summary": "核实2簇训练/仿真工程更新；Agent与大模型无严格窗内已验证新增，Skild公告时间待核。",
+  "summary": "核实LeRobot逐帧分数读取/可视化1工程簇；Agent、大模型与双团队均无已验证新增。",
   "items": [
+    {
+      "type": "research",
+      "title": "LeRobot新增逐帧分数对齐与可视化接口",
+      "source": "Hugging Face / LeRobot开源社区",
+      "publishedAt": "2026-12-02T14:19:13Z",
+      "commitSha": "51d8341111b07a7a57e5b27efd8bdea993aa50dd",
+      "url": "https://github.com/huggingface/lerobot/commit/51d8341111b07a7a57e5b27efd8bdea993aa50dd",
+      "signals": [
+        "load_episode_scores按episode长度建立NaN数组，用frame_index回填；缺失分数与真实零分分开。Rerun/Foxglove接入命名分数流。",
+        "12文件提交限定验收读取接口、展示接线、文档与作者测试；未全审新增视频脚本或运行上游UI/编码/服务，不声称新模型性能。"
+      ],
+      "decision": "12/8代码课选读缺失与零分；12/9价值标签继续核有效掩码。属于离线工程，不计Agent/大模型专项，不改总纲。"
+    },
     {
       "type": "research",
       "title": "RA-BC修正跨数据并行rank的全局权重归一化",
@@ -448,6 +461,39 @@
     }
   ],
   "auditReview": {
+    "windowStart": "2026-12-02T21:30:00+08:00",
+    "windowEnd": "2026-12-03T21:30:00+08:00",
+    "reviewedAt": "2026-12-03T21:30:00+08:00",
+    "verifiedTechnicalClusters": 1,
+    "researchTracks": {
+      "EmbodiedAgent": {
+        "status": "no_verified_change",
+        "newClusters": 0
+      },
+      "EmbodiedLargeModels": {
+        "status": "no_verified_change",
+        "newClusters": 0
+      }
+    },
+    "deduplicatedTrackClusters": 0,
+    "lineages": {
+      "StanfordVL": "no_verified_change",
+      "WorldLabs": "no_verified_change",
+      "AMI": "no_verified_change",
+      "MetaHistorical": "no_verified_change"
+    },
+    "verifiedJobCount": 0,
+    "verifiedInterviewCount": 0,
+    "curriculumChanged": false,
+    "summary": "核实LeRobot逐帧分数读取/可视化1工程簇；Agent、大模型与双团队均无已验证新增。",
+    "limitations": [
+      "Strict window overlaps prior cutoff by 10 minutes. 10 repositories commit/release endpoints succeeded (20), plus fauna commit endpoint.",
+      "LeRobot 12-file score update scoped to loader, visualization wiring and author tests; no upstream video/UI tests run.",
+      "Fauna initial release precedes window; merge of README trimming is not a new technical result.",
+      "Global multilingual searches are not exhaustive; no verified new local JD or first-person interview."
+    ]
+  },
+  "previousAuditReview": {
     "windowStart": "2026-12-01T21:40:00+08:00",
     "windowEnd": "2026-12-02T21:40:00+08:00",
     "reviewedAt": "2026-12-02T21:40:00+08:00",
@@ -478,45 +524,6 @@
       "Skild original Dec 1 date has no exact time/timezone; not counted in strict 24h.",
       "Stanford 19-file update reviewed at scoped interface level, not all tests; other candidates excluded.",
       "RoMA paper previously counted; README/assets availability only, no policy implementation verified."
-    ]
-  },
-  "previousAuditReview": {
-    "windowStart": "2026-11-30T22:15:00+08:00",
-    "windowEnd": "2026-12-01T22:15:00+08:00",
-    "reviewedAt": "2026-12-01T22:15:00+08:00",
-    "verifiedTechnicalClusters": 2,
-    "researchTracks": {
-      "EmbodiedAgent": {
-        "status": "verified_change",
-        "newClusters": 1,
-        "urls": [
-          "https://arxiv.org/abs/2611.41797v1"
-        ]
-      },
-      "EmbodiedLargeModels": {
-        "status": "verified_change",
-        "newClusters": 1,
-        "urls": [
-          "https://arxiv.org/abs/2611.41797v1"
-        ]
-      }
-    },
-    "deduplicatedTrackClusters": 1,
-    "lineages": {
-      "StanfordVL": "verified_change",
-      "WorldLabs": "no_verified_change",
-      "AMI": "no_verified_change",
-      "MetaHistorical": "no_verified_change"
-    },
-    "verifiedJobCount": 0,
-    "verifiedInterviewCount": 0,
-    "curriculumChanged": false,
-    "summary": "核实RoMA论文与StanfordVL后端2簇；Agent/大模型各1簇、合并1；World Labs与LeCun线无已验证新增。",
-    "limitations": [
-      "Window overlaps prior cutoff by 80 minutes; 12 repos default <=100 commits and recent <=5 releases, 24 endpoints succeeded after three retries.",
-      "RoMA paper verified; project page 404, GitHub empty, HF inaccessible; exact Qwen backbone checkpoint availability not independently verified.",
-      "IsaacLab candidate patches not fully reviewed, excluded; not globally exhaustive.",
-      "No upstream simulator/GPU/device execution or visual page QA."
     ]
   },
   "earlierSameDayAuditReview": {
@@ -688,10 +695,10 @@
     "curriculumChanged": false
   },
   "currentAudit": {
-    "windowStart": "2026-12-01T21:40:00+08:00",
-    "windowEnd": "2026-12-02T21:40:00+08:00",
-    "reviewedAt": "2026-12-02T21:40:00+08:00",
-    "verifiedTechnicalClusters": 2,
+    "windowStart": "2026-12-02T21:30:00+08:00",
+    "windowEnd": "2026-12-03T21:30:00+08:00",
+    "reviewedAt": "2026-12-03T21:30:00+08:00",
+    "verifiedTechnicalClusters": 1,
     "researchTracks": {
       "EmbodiedAgent": {
         "status": "no_verified_change",
@@ -704,7 +711,7 @@
     },
     "deduplicatedTrackClusters": 0,
     "lineages": {
-      "StanfordVL": "verified_change",
+      "StanfordVL": "no_verified_change",
       "WorldLabs": "no_verified_change",
       "AMI": "no_verified_change",
       "MetaHistorical": "no_verified_change"
@@ -712,12 +719,12 @@
     "verifiedJobCount": 0,
     "verifiedInterviewCount": 0,
     "curriculumChanged": false,
-    "summary": "核实2簇训练/仿真工程更新；Agent与大模型无严格窗内已验证新增，Skild公告时间待核。",
+    "summary": "核实LeRobot逐帧分数读取/可视化1工程簇；Agent、大模型与双团队均无已验证新增。",
     "limitations": [
-      "Window overlaps prior cutoff by 35 minutes; 12 default repos <=100 commits and <=5 releases, 24 endpoints succeeded.",
-      "Skild original Dec 1 date has no exact time/timezone; not counted in strict 24h.",
-      "Stanford 19-file update reviewed at scoped interface level, not all tests; other candidates excluded.",
-      "RoMA paper previously counted; README/assets availability only, no policy implementation verified."
+      "Strict window overlaps prior cutoff by 10 minutes. 10 repositories commit/release endpoints succeeded (20), plus fauna commit endpoint.",
+      "LeRobot 12-file score update scoped to loader, visualization wiring and author tests; no upstream video/UI tests run.",
+      "Fauna initial release precedes window; merge of README trimming is not a new technical result.",
+      "Global multilingual searches are not exhaustive; no verified new local JD or first-person interview."
     ]
   }
 }
