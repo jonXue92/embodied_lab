@@ -1,21 +1,8 @@
 {
   "updatedAt": "2026-12-04T23:08:00+08:00",
   "status": "updated",
-  "summary": "核实StanfordVL流体与Isaac Lab数据格式2工程簇；Agent/大模型无本窗已验证技术新增，RoboRSI-9B为窗外权重补核。",
+  "summary": "核实Isaac Lab数据格式新簇1及StanfordVL流体既有簇续更1；Agent/大模型本窗0。",
   "items": [
-    {
-      "type": "research",
-      "title": "StanfordVL Newton流体增加粒子容量与网格边界管理",
-      "source": "StanfordVL / BEHAVIOR-1K",
-      "publishedAt": "2026-12-04T06:32:26Z",
-      "commitSha": "969fa51d152b6990f1711d321c7e89b8143bae84",
-      "url": "https://github.com/StanfordVL/BEHAVIOR-1K/commit/969fa51d152b6990f1711d321c7e89b8143bae84",
-      "signals": [
-        "3文件patch实读：预分配inactive粒子槽，增删粒子时同步MPM状态和ACTIVE标志；接近固定网格边界时重新分配scratchpad。",
-        "ContactParticles增加向下最近碰撞体射线以容纳MPM接触slack，避免锅中液体归给锅下炉具；表面提取限制外延厚度。未执行Newton/Warp/GPU，未证明精度或速度提升。"
-      ],
-      "decision": "归StanfordVL，不归World Labs；12/9价值裁判延伸：物理后端改变可影响接触标签，固定引擎/谓词版本。工程簇1，不计Agent/大模型，不改纲。"
-    },
     {
       "type": "research",
       "title": "Isaac Lab修复HDF5格式身份丢失与负索引边界",
@@ -64,9 +51,26 @@
       "url": "https://github.com/StanfordVL/BEHAVIOR-1K/commit/446a3c69fc8d093efc8b2dce319e8abce576167c",
       "signals": [
         "确认ParticleInstancer后端抽象、Newton流体状态与延迟重建路径，SolverImplicitMPM配置及粒子材质分支；CI新增Newton系统/transition规则测试入口。",
-        "该提交19文件，重点核读base序列化接口、micro_particle_system部分与Newton创建/重建/MPM/材质路径及CI，未全审19文件或执行GPU/流体测试；只验收上述接口级变化，不推断与PhysX精度等价或真机性能。"
+        "该提交19文件，重点核读base序列化接口、micro_particle_system部分与Newton创建/重建/MPM/材质路径及CI，未全审19文件或执行GPU/流体测试；只验收上述接口级变化，不推断与PhysX精度等价或真机性能。",
+        "12/4续更：3文件patch实读：预分配inactive粒子槽，增删粒子时同步MPM状态和ACTIVE标志；接近固定网格边界时重新分配scratchpad。",
+        "12/4续更：ContactParticles增加向下最近碰撞体射线以容纳MPM接触slack，避免锅中液体归给锅下炉具；表面提取限制外延厚度。未执行Newton/Warp/GPU，未证明精度或速度提升。"
       ],
-      "decision": "12/7安全评审选读：状态恢复与接口兼容应分项核验，流体能力不能自动当作安全保障；归StanfordVL，不归World Labs。"
+      "decision": "12/7安全评审选读：状态恢复与接口兼容应分项核验，流体能力不能自动当作安全保障；归StanfordVL，不归World Labs。 12/4同一Newton流体功能合簇续更969fa51d，见updates原始时间与SHA；12/9标签裁判选读。",
+      "updates": [
+        {
+          "type": "research",
+          "title": "StanfordVL Newton流体增加粒子容量与网格边界管理",
+          "source": "StanfordVL / BEHAVIOR-1K",
+          "publishedAt": "2026-12-04T06:32:26Z",
+          "commitSha": "969fa51d152b6990f1711d321c7e89b8143bae84",
+          "url": "https://github.com/StanfordVL/BEHAVIOR-1K/commit/969fa51d152b6990f1711d321c7e89b8143bae84",
+          "signals": [
+            "3文件patch实读：预分配inactive粒子槽，增删粒子时同步MPM状态和ACTIVE标志；接近固定网格边界时重新分配scratchpad。",
+            "ContactParticles增加向下最近碰撞体射线以容纳MPM接触slack，避免锅中液体归给锅下炉具；表面提取限制外延厚度。未执行Newton/Warp/GPU，未证明精度或速度提升。"
+          ],
+          "decision": "归StanfordVL，不归World Labs；12/9价值裁判延伸：物理后端改变可影响接触标签，固定引擎/谓词版本。工程簇1，不计Agent/大模型，不改纲。"
+        }
+      ]
     },
     {
       "type": "research",
@@ -511,13 +515,15 @@
     "verifiedJobCount": 0,
     "verifiedInterviewCount": 0,
     "curriculumChanged": false,
-    "summary": "核实StanfordVL流体与Isaac Lab数据格式2工程簇；Agent/大模型无本窗已验证技术新增，RoboRSI-9B为窗外权重补核。",
+    "summary": "核实Isaac Lab数据格式新簇1及StanfordVL流体既有簇续更1；Agent/大模型本窗0。",
     "limitations": [
       "12 default repos, 24 successful endpoints; two scoped engineering clusters, other candidates not fully reviewed.",
       "98-minute prior cutoff gap checked with 24 endpoints, no candidates.",
       "RoboRSI-9B official announcement in window but model lastModified Dec 2; catchup only, no new technical release counted.",
       "No upstream GPU/robotics tests; global multilingual research and job searches not exhaustive."
-    ]
+    ],
+    "newTechnicalClusters": 1,
+    "updatedExistingClusters": 1
   },
   "previousAuditReview": {
     "windowStart": "2026-12-02T21:30:00+08:00",
@@ -745,12 +751,14 @@
     "verifiedJobCount": 0,
     "verifiedInterviewCount": 0,
     "curriculumChanged": false,
-    "summary": "核实StanfordVL流体与Isaac Lab数据格式2工程簇；Agent/大模型无本窗已验证技术新增，RoboRSI-9B为窗外权重补核。",
+    "summary": "核实Isaac Lab数据格式新簇1及StanfordVL流体既有簇续更1；Agent/大模型本窗0。",
     "limitations": [
       "12 default repos, 24 successful endpoints; two scoped engineering clusters, other candidates not fully reviewed.",
       "98-minute prior cutoff gap checked with 24 endpoints, no candidates.",
       "RoboRSI-9B official announcement in window but model lastModified Dec 2; catchup only, no new technical release counted.",
       "No upstream GPU/robotics tests; global multilingual research and job searches not exhaustive."
-    ]
+    ],
+    "newTechnicalClusters": 1,
+    "updatedExistingClusters": 1
   }
 }
