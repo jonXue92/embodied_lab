@@ -1,8 +1,34 @@
 {
-  "updatedAt": "2026-12-03T21:30:00+08:00",
+  "updatedAt": "2026-12-04T23:08:00+08:00",
   "status": "updated",
-  "summary": "核实LeRobot逐帧分数读取/可视化1工程簇；Agent、大模型与双团队均无已验证新增。",
+  "summary": "核实StanfordVL流体与Isaac Lab数据格式2工程簇；Agent/大模型无本窗已验证技术新增，RoboRSI-9B为窗外权重补核。",
   "items": [
+    {
+      "type": "research",
+      "title": "StanfordVL Newton流体增加粒子容量与网格边界管理",
+      "source": "StanfordVL / BEHAVIOR-1K",
+      "publishedAt": "2026-12-04T06:32:26Z",
+      "commitSha": "969fa51d152b6990f1711d321c7e89b8143bae84",
+      "url": "https://github.com/StanfordVL/BEHAVIOR-1K/commit/969fa51d152b6990f1711d321c7e89b8143bae84",
+      "signals": [
+        "3文件patch实读：预分配inactive粒子槽，增删粒子时同步MPM状态和ACTIVE标志；接近固定网格边界时重新分配scratchpad。",
+        "ContactParticles增加向下最近碰撞体射线以容纳MPM接触slack，避免锅中液体归给锅下炉具；表面提取限制外延厚度。未执行Newton/Warp/GPU，未证明精度或速度提升。"
+      ],
+      "decision": "归StanfordVL，不归World Labs；12/9价值裁判延伸：物理后端改变可影响接触标签，固定引擎/谓词版本。工程簇1，不计Agent/大模型，不改纲。"
+    },
+    {
+      "type": "research",
+      "title": "Isaac Lab修复HDF5格式身份丢失与负索引边界",
+      "source": "Isaac Lab开源社区",
+      "publishedAt": "2026-12-04T09:48:51Z",
+      "commitSha": "fc50af5867f0b7cb798d3dabc197abd73c067348",
+      "url": "https://github.com/isaac-sim/IsaacLab/commit/fc50af5867f0b7cb798d3dabc197abd73c067348",
+      "signals": [
+        "6文件patch实读：合并要求一致format_version，无版本需显式WXYZ/XYZW声明；视频增强保留根属性，按实际动作重算total。",
+        "EpisodeData负越界索引返回None，合法负索引保留Python语义。作者测试覆盖属性保存与-4越界；未运行Isaac/视频上游测试。"
+      ],
+      "decision": "12/9标签身份选读及12/11工程流程复查：列shape相同不代表四元数语义相同。工程簇1，不计Agent/大模型，不改纲。"
+    },
     {
       "type": "research",
       "title": "LeRobot新增逐帧分数对齐与可视化接口",
@@ -461,6 +487,39 @@
     }
   ],
   "auditReview": {
+    "windowStart": "2026-12-03T23:08:00+08:00",
+    "windowEnd": "2026-12-04T23:08:00+08:00",
+    "reviewedAt": "2026-12-04T23:08:00+08:00",
+    "verifiedTechnicalClusters": 2,
+    "researchTracks": {
+      "EmbodiedAgent": {
+        "status": "no_verified_change",
+        "newClusters": 0
+      },
+      "EmbodiedLargeModels": {
+        "status": "no_verified_change",
+        "newClusters": 0
+      }
+    },
+    "deduplicatedTrackClusters": 0,
+    "lineages": {
+      "StanfordVL": "verified_change",
+      "WorldLabs": "no_verified_change",
+      "AMI": "no_verified_change",
+      "MetaHistorical": "no_verified_change"
+    },
+    "verifiedJobCount": 0,
+    "verifiedInterviewCount": 0,
+    "curriculumChanged": false,
+    "summary": "核实StanfordVL流体与Isaac Lab数据格式2工程簇；Agent/大模型无本窗已验证技术新增，RoboRSI-9B为窗外权重补核。",
+    "limitations": [
+      "12 default repos, 24 successful endpoints; two scoped engineering clusters, other candidates not fully reviewed.",
+      "98-minute prior cutoff gap checked with 24 endpoints, no candidates.",
+      "RoboRSI-9B official announcement in window but model lastModified Dec 2; catchup only, no new technical release counted.",
+      "No upstream GPU/robotics tests; global multilingual research and job searches not exhaustive."
+    ]
+  },
+  "previousAuditReview": {
     "windowStart": "2026-12-02T21:30:00+08:00",
     "windowEnd": "2026-12-03T21:30:00+08:00",
     "reviewedAt": "2026-12-03T21:30:00+08:00",
@@ -491,39 +550,6 @@
       "LeRobot 12-file score update scoped to loader, visualization wiring and author tests; no upstream video/UI tests run.",
       "Fauna initial release precedes window; merge of README trimming is not a new technical result.",
       "Global multilingual searches are not exhaustive; no verified new local JD or first-person interview."
-    ]
-  },
-  "previousAuditReview": {
-    "windowStart": "2026-12-01T21:40:00+08:00",
-    "windowEnd": "2026-12-02T21:40:00+08:00",
-    "reviewedAt": "2026-12-02T21:40:00+08:00",
-    "verifiedTechnicalClusters": 2,
-    "researchTracks": {
-      "EmbodiedAgent": {
-        "status": "no_verified_change",
-        "newClusters": 0
-      },
-      "EmbodiedLargeModels": {
-        "status": "no_verified_change",
-        "newClusters": 0
-      }
-    },
-    "deduplicatedTrackClusters": 0,
-    "lineages": {
-      "StanfordVL": "verified_change",
-      "WorldLabs": "no_verified_change",
-      "AMI": "no_verified_change",
-      "MetaHistorical": "no_verified_change"
-    },
-    "verifiedJobCount": 0,
-    "verifiedInterviewCount": 0,
-    "curriculumChanged": false,
-    "summary": "核实2簇训练/仿真工程更新；Agent与大模型无严格窗内已验证新增，Skild公告时间待核。",
-    "limitations": [
-      "Window overlaps prior cutoff by 35 minutes; 12 default repos <=100 commits and <=5 releases, 24 endpoints succeeded.",
-      "Skild original Dec 1 date has no exact time/timezone; not counted in strict 24h.",
-      "Stanford 19-file update reviewed at scoped interface level, not all tests; other candidates excluded.",
-      "RoMA paper previously counted; README/assets availability only, no policy implementation verified."
     ]
   },
   "earlierSameDayAuditReview": {
@@ -695,10 +721,10 @@
     "curriculumChanged": false
   },
   "currentAudit": {
-    "windowStart": "2026-12-02T21:30:00+08:00",
-    "windowEnd": "2026-12-03T21:30:00+08:00",
-    "reviewedAt": "2026-12-03T21:30:00+08:00",
-    "verifiedTechnicalClusters": 1,
+    "windowStart": "2026-12-03T23:08:00+08:00",
+    "windowEnd": "2026-12-04T23:08:00+08:00",
+    "reviewedAt": "2026-12-04T23:08:00+08:00",
+    "verifiedTechnicalClusters": 2,
     "researchTracks": {
       "EmbodiedAgent": {
         "status": "no_verified_change",
@@ -711,7 +737,7 @@
     },
     "deduplicatedTrackClusters": 0,
     "lineages": {
-      "StanfordVL": "no_verified_change",
+      "StanfordVL": "verified_change",
       "WorldLabs": "no_verified_change",
       "AMI": "no_verified_change",
       "MetaHistorical": "no_verified_change"
@@ -719,12 +745,12 @@
     "verifiedJobCount": 0,
     "verifiedInterviewCount": 0,
     "curriculumChanged": false,
-    "summary": "核实LeRobot逐帧分数读取/可视化1工程簇；Agent、大模型与双团队均无已验证新增。",
+    "summary": "核实StanfordVL流体与Isaac Lab数据格式2工程簇；Agent/大模型无本窗已验证技术新增，RoboRSI-9B为窗外权重补核。",
     "limitations": [
-      "Strict window overlaps prior cutoff by 10 minutes. 10 repositories commit/release endpoints succeeded (20), plus fauna commit endpoint.",
-      "LeRobot 12-file score update scoped to loader, visualization wiring and author tests; no upstream video/UI tests run.",
-      "Fauna initial release precedes window; merge of README trimming is not a new technical result.",
-      "Global multilingual searches are not exhaustive; no verified new local JD or first-person interview."
+      "12 default repos, 24 successful endpoints; two scoped engineering clusters, other candidates not fully reviewed.",
+      "98-minute prior cutoff gap checked with 24 endpoints, no candidates.",
+      "RoboRSI-9B official announcement in window but model lastModified Dec 2; catchup only, no new technical release counted.",
+      "No upstream GPU/robotics tests; global multilingual research and job searches not exhaustive."
     ]
   }
 }
