@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-04T23:08:00+08:00",
+  "updatedAt": "2026-12-05T22:25:00+08:00",
   "status": "updated",
-  "summary": "核实Isaac Lab数据格式新簇1及StanfordVL流体既有簇续更1；Agent/大模型本窗0。",
+  "summary": "新备12/10；StanfordVL既有流体簇续更1，Agent/大模型无已验证新增；Ash受限待核。",
   "items": [
     {
       "type": "research",
@@ -69,6 +69,12 @@
             "ContactParticles增加向下最近碰撞体射线以容纳MPM接触slack，避免锅中液体归给锅下炉具；表面提取限制外延厚度。未执行Newton/Warp/GPU，未证明精度或速度提升。"
           ],
           "decision": "归StanfordVL，不归World Labs；12/9价值裁判延伸：物理后端改变可影响接触标签，固定引擎/谓词版本。工程簇1，不计Agent/大模型，不改纲。"
+        },
+        {
+          "publishedAt": "2026-12-05T01:02:07Z",
+          "commitSha": "5d37e4c872127bdae614ff59ab6a81a18fbfedcc",
+          "url": "https://github.com/StanfordVL/BEHAVIOR-1K/commit/5d37e4c872127bdae614ff59ab6a81a18fbfedcc",
+          "summary": "唯一文件patch实读：2.5cm MPM、pic碰撞与表面裁剪/平滑；渲染不等于无泄漏。12/10选读，未运行上游，不计新独立成果。"
         }
       ]
     },
