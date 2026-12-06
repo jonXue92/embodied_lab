@@ -1,8 +1,22 @@
 {
-  "updatedAt": "2026-12-05T22:25:00+08:00",
+  "updatedAt": "2026-12-06T22:44:12+08:00",
   "status": "updated",
-  "summary": "新备12/10；StanfordVL既有流体簇续更1，Agent/大模型无已验证新增；Ash受限待核。",
+  "summary": "新备12/11三课，未来5天齐；核实Isaac Lab训练恢复修复1簇，Agent/大模型及双团队均无已验证新增。",
   "items": [
+    {
+      "type": "research",
+      "title": "Isaac Lab校验RLinf权重目录并修复warmup后恢复布局",
+      "source": "Isaac Lab / NVIDIA及开源社区",
+      "publishedAt": "2026-12-05T16:49:01Z",
+      "commitSha": "06b68ac325b7f6b5f917a37963b0e292726f3ec0",
+      "url": "https://github.com/isaac-sim/IsaacLab/commit/06b68ac325b7f6b5f917a37963b0e292726f3ec0",
+      "signals": [
+        "全部5文件patch实读：checkpoint目录必须恰有一个full_weights.pt，否则报告数量。",
+        "满足FSDP、actor_critic、value head与非零critic warmup等条件时，DCP optimizer组必须恰为0与1，再跳过warmup；未保存warmup进度的档拒绝恢复。",
+        "未运行上游RLinf/FSDP/GPU测试，无闭环性能或数值等价声明。"
+      ],
+      "decision": "12/11工程流程延伸：权重、优化器布局和计数单位分别保存；非Agent/大模型专项，不改纲。"
+    },
     {
       "type": "research",
       "title": "Isaac Lab修复HDF5格式身份丢失与负索引边界",
@@ -497,10 +511,12 @@
     }
   ],
   "auditReview": {
-    "windowStart": "2026-12-03T23:08:00+08:00",
-    "windowEnd": "2026-12-04T23:08:00+08:00",
-    "reviewedAt": "2026-12-04T23:08:00+08:00",
-    "verifiedTechnicalClusters": 2,
+    "windowStart": "2026-12-05T22:00:00+08:00",
+    "windowEnd": "2026-12-06T22:00:00+08:00",
+    "reviewedAt": "2026-12-06T22:44:12+08:00",
+    "verifiedTechnicalClusters": 1,
+    "newTechnicalClusters": 1,
+    "updatedExistingClusters": 0,
     "researchTracks": {
       "EmbodiedAgent": {
         "status": "no_verified_change",
@@ -513,7 +529,7 @@
     },
     "deduplicatedTrackClusters": 0,
     "lineages": {
-      "StanfordVL": "verified_change",
+      "StanfordVL": "no_verified_change",
       "WorldLabs": "no_verified_change",
       "AMI": "no_verified_change",
       "MetaHistorical": "no_verified_change"
@@ -521,15 +537,13 @@
     "verifiedJobCount": 0,
     "verifiedInterviewCount": 0,
     "curriculumChanged": false,
-    "summary": "核实Isaac Lab数据格式新簇1及StanfordVL流体既有簇续更1；Agent/大模型本窗0。",
+    "summary": "核实Isaac Lab RLinf训练恢复工程簇1；两专项与双团队各分支均无已验证新增。",
     "limitations": [
-      "12 default repos, 24 successful endpoints; two scoped engineering clusters, other candidates not fully reviewed.",
-      "98-minute prior cutoff gap checked with 24 endpoints, no candidates.",
-      "RoboRSI-9B official announcement in window but model lastModified Dec 2; catchup only, no new technical release counted.",
-      "No upstream GPU/robotics tests; global multilingual research and job searches not exhaustive."
-    ],
-    "newTechnicalClusters": 1,
-    "updatedExistingClusters": 1
+      "12仓24端点初次4项中断，重试全部成功；10个Isaac候选仅完整验收RLinf一簇。",
+      "与前轮截止重叠25分钟；22:00后发布留下一轮复查。",
+      "多语言全球检索非穷尽，cloth/Ash/EviPilot等完整补审仍未完成。",
+      "未执行上游训练/GPU/真机测试，未将媒体日期和聚合招聘更新计作首发。"
+    ]
   },
   "previousAuditReview": {
     "windowStart": "2026-12-02T21:30:00+08:00",
@@ -733,10 +747,12 @@
     "curriculumChanged": false
   },
   "currentAudit": {
-    "windowStart": "2026-12-03T23:08:00+08:00",
-    "windowEnd": "2026-12-04T23:08:00+08:00",
-    "reviewedAt": "2026-12-04T23:08:00+08:00",
-    "verifiedTechnicalClusters": 2,
+    "windowStart": "2026-12-05T22:00:00+08:00",
+    "windowEnd": "2026-12-06T22:00:00+08:00",
+    "reviewedAt": "2026-12-06T22:44:12+08:00",
+    "verifiedTechnicalClusters": 1,
+    "newTechnicalClusters": 1,
+    "updatedExistingClusters": 0,
     "researchTracks": {
       "EmbodiedAgent": {
         "status": "no_verified_change",
@@ -749,7 +765,7 @@
     },
     "deduplicatedTrackClusters": 0,
     "lineages": {
-      "StanfordVL": "verified_change",
+      "StanfordVL": "no_verified_change",
       "WorldLabs": "no_verified_change",
       "AMI": "no_verified_change",
       "MetaHistorical": "no_verified_change"
@@ -757,14 +773,12 @@
     "verifiedJobCount": 0,
     "verifiedInterviewCount": 0,
     "curriculumChanged": false,
-    "summary": "核实Isaac Lab数据格式新簇1及StanfordVL流体既有簇续更1；Agent/大模型本窗0。",
+    "summary": "核实Isaac Lab RLinf训练恢复工程簇1；两专项与双团队各分支均无已验证新增。",
     "limitations": [
-      "12 default repos, 24 successful endpoints; two scoped engineering clusters, other candidates not fully reviewed.",
-      "98-minute prior cutoff gap checked with 24 endpoints, no candidates.",
-      "RoboRSI-9B official announcement in window but model lastModified Dec 2; catchup only, no new technical release counted.",
-      "No upstream GPU/robotics tests; global multilingual research and job searches not exhaustive."
-    ],
-    "newTechnicalClusters": 1,
-    "updatedExistingClusters": 1
+      "12仓24端点初次4项中断，重试全部成功；10个Isaac候选仅完整验收RLinf一簇。",
+      "与前轮截止重叠25分钟；22:00后发布留下一轮复查。",
+      "多语言全球检索非穷尽，cloth/Ash/EviPilot等完整补审仍未完成。",
+      "未执行上游训练/GPU/真机测试，未将媒体日期和聚合招聘更新计作首发。"
+    ]
   }
 }
