@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-06T22:44:12+08:00",
-  "status": "updated",
-  "summary": "新备12/11三课，未来5天齐；核实Isaac Lab训练恢复修复1簇，Agent/大模型及双团队均无已验证新增。",
+  "updatedAt": "2026-12-07T22:17:01+08:00",
+  "status": "no_change",
+  "summary": "新备12/12三课、未来5天齐；过去24小时两专项、双团队及岗位面经均无已验证新增。",
   "items": [
     {
       "type": "research",
@@ -511,6 +511,41 @@
     }
   ],
   "auditReview": {
+    "windowStart": "2026-12-06T21:40:00+08:00",
+    "windowEnd": "2026-12-07T21:40:00+08:00",
+    "reviewedAt": "2026-12-07T22:17:01+08:00",
+    "verifiedTechnicalClusters": 0,
+    "newTechnicalClusters": 0,
+    "updatedExistingClusters": 0,
+    "researchTracks": {
+      "EmbodiedAgent": {
+        "status": "no_verified_change",
+        "newClusters": 0
+      },
+      "EmbodiedLargeModels": {
+        "status": "no_verified_change",
+        "newClusters": 0
+      }
+    },
+    "deduplicatedTrackClusters": 0,
+    "lineages": {
+      "StanfordVL": "no_verified_change",
+      "WorldLabs": "no_verified_change",
+      "AMI": "no_verified_change",
+      "MetaHistorical": "no_verified_change"
+    },
+    "verifiedJobCount": 0,
+    "verifiedInterviewCount": 0,
+    "curriculumChanged": false,
+    "summary": "两专项与双团队各分支均无已验证新增，杭州上海可靠新JD/面经各0；新备12/12既定课，不改纲。",
+    "limitations": [
+      "12仓24端点成功空；额外EmbodiedLab本窗提交空，最新11/20。",
+      "与前轮重叠20分钟，21:40后发布留下一轮。",
+      "全球多语言检索非穷尽；AgentHOI/EmbodiedLab有限补核，cloth/Ash/EviPilot完整补审仍缺。",
+      "未运行上游训练/仿真/设备；抓取日、活动日、聚合统计不计首发。"
+    ]
+  },
+  "previousAuditReview": {
     "windowStart": "2026-12-05T22:00:00+08:00",
     "windowEnd": "2026-12-06T22:00:00+08:00",
     "reviewedAt": "2026-12-06T22:44:12+08:00",
@@ -543,39 +578,6 @@
       "与前轮截止重叠25分钟；22:00后发布留下一轮复查。",
       "多语言全球检索非穷尽，cloth/Ash/EviPilot等完整补审仍未完成。",
       "未执行上游训练/GPU/真机测试，未将媒体日期和聚合招聘更新计作首发。"
-    ]
-  },
-  "previousAuditReview": {
-    "windowStart": "2026-12-02T21:30:00+08:00",
-    "windowEnd": "2026-12-03T21:30:00+08:00",
-    "reviewedAt": "2026-12-03T21:30:00+08:00",
-    "verifiedTechnicalClusters": 1,
-    "researchTracks": {
-      "EmbodiedAgent": {
-        "status": "no_verified_change",
-        "newClusters": 0
-      },
-      "EmbodiedLargeModels": {
-        "status": "no_verified_change",
-        "newClusters": 0
-      }
-    },
-    "deduplicatedTrackClusters": 0,
-    "lineages": {
-      "StanfordVL": "no_verified_change",
-      "WorldLabs": "no_verified_change",
-      "AMI": "no_verified_change",
-      "MetaHistorical": "no_verified_change"
-    },
-    "verifiedJobCount": 0,
-    "verifiedInterviewCount": 0,
-    "curriculumChanged": false,
-    "summary": "核实LeRobot逐帧分数读取/可视化1工程簇；Agent、大模型与双团队均无已验证新增。",
-    "limitations": [
-      "Strict window overlaps prior cutoff by 10 minutes. 10 repositories commit/release endpoints succeeded (20), plus fauna commit endpoint.",
-      "LeRobot 12-file score update scoped to loader, visualization wiring and author tests; no upstream video/UI tests run.",
-      "Fauna initial release precedes window; merge of README trimming is not a new technical result.",
-      "Global multilingual searches are not exhaustive; no verified new local JD or first-person interview."
     ]
   },
   "earlierSameDayAuditReview": {
@@ -747,11 +749,11 @@
     "curriculumChanged": false
   },
   "currentAudit": {
-    "windowStart": "2026-12-05T22:00:00+08:00",
-    "windowEnd": "2026-12-06T22:00:00+08:00",
-    "reviewedAt": "2026-12-06T22:44:12+08:00",
-    "verifiedTechnicalClusters": 1,
-    "newTechnicalClusters": 1,
+    "windowStart": "2026-12-06T21:40:00+08:00",
+    "windowEnd": "2026-12-07T21:40:00+08:00",
+    "reviewedAt": "2026-12-07T22:17:01+08:00",
+    "verifiedTechnicalClusters": 0,
+    "newTechnicalClusters": 0,
     "updatedExistingClusters": 0,
     "researchTracks": {
       "EmbodiedAgent": {
@@ -773,12 +775,12 @@
     "verifiedJobCount": 0,
     "verifiedInterviewCount": 0,
     "curriculumChanged": false,
-    "summary": "核实Isaac Lab RLinf训练恢复工程簇1；两专项与双团队各分支均无已验证新增。",
+    "summary": "两专项与双团队各分支均无已验证新增，杭州上海可靠新JD/面经各0；新备12/12既定课，不改纲。",
     "limitations": [
-      "12仓24端点初次4项中断，重试全部成功；10个Isaac候选仅完整验收RLinf一簇。",
-      "与前轮截止重叠25分钟；22:00后发布留下一轮复查。",
-      "多语言全球检索非穷尽，cloth/Ash/EviPilot等完整补审仍未完成。",
-      "未执行上游训练/GPU/真机测试，未将媒体日期和聚合招聘更新计作首发。"
+      "12仓24端点成功空；额外EmbodiedLab本窗提交空，最新11/20。",
+      "与前轮重叠20分钟，21:40后发布留下一轮。",
+      "全球多语言检索非穷尽；AgentHOI/EmbodiedLab有限补核，cloth/Ash/EviPilot完整补审仍缺。",
+      "未运行上游训练/仿真/设备；抓取日、活动日、聚合统计不计首发。"
     ]
   }
 }
