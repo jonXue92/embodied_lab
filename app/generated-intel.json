@@ -1,8 +1,21 @@
 {
-  "updatedAt": "2026-12-08T21:58:46+08:00",
+  "updatedAt": "2026-12-09T22:22:45+08:00",
   "status": "updated",
-  "summary": "新备12/13三课、未来5天齐；工程更新2簇，两专项与双团队无已验证新增。",
+  "summary": "新备12/14三课、未来5天齐；GR00T评测修复1簇，Atlas与Kinex窗外补核。",
   "items": [
+    {
+      "type": "research",
+      "title": "GR00T并行评测固定各环境有效episode配额",
+      "source": "NVIDIA / Isaac-GR00T",
+      "publishedAt": "2026-12-08T17:45:23Z",
+      "commitSha": "ccf261199a8f7e810b35ad70e19afa2faa5e975a",
+      "url": "https://github.com/NVIDIA/Isaac-GR00T/commit/ccf261199a8f7e810b35ad70e19afa2faa5e975a",
+      "signals": [
+        "全部2文件patch实读：每env预先固定有效episode配额，满额后继续运行但不评分，避免先结束者偏向短成功轨迹。",
+        "无效episode不消耗有效配额，连续100个无效抛错；录像可多于计分条数，作者测试含两种autoreset形式。未运行上游测试。"
+      ],
+      "decision": "12/14跨轮评测合同延伸，12/17重复rollout与统计复查；工程簇1，非Agent/大模型专项，不改纲。"
+    },
     {
       "type": "research",
       "title": "FastWAM将相机padding传入视频训练loss",
@@ -537,6 +550,55 @@
     }
   ],
   "auditReview": {
+    "windowStart": "2026-12-08T21:40:00+08:00",
+    "windowEnd": "2026-12-09T21:40:00+08:00",
+    "reviewedAt": "2026-12-09T22:22:45+08:00",
+    "verifiedTechnicalClusters": 1,
+    "newTechnicalClusters": 1,
+    "updatedExistingClusters": 0,
+    "researchTracks": {
+      "EmbodiedAgent": {
+        "status": "no_verified_change",
+        "newClusters": 0
+      },
+      "EmbodiedLargeModels": {
+        "status": "no_verified_change",
+        "newClusters": 0
+      }
+    },
+    "deduplicatedTrackClusters": 0,
+    "lineages": {
+      "StanfordVL": "no_verified_change",
+      "WorldLabs": "no_verified_change",
+      "AMI": "no_verified_change",
+      "MetaHistorical": "no_verified_change"
+    },
+    "verifiedJobCount": 0,
+    "verifiedInterviewCount": 0,
+    "curriculumChanged": false,
+    "summary": "工程修复1簇；两专项与双团队本窗无已验证新增，补核窗外Atlas技术报告/Kinex；新备12/14，不改纲。",
+    "limitations": [
+      "12仓24端点成功，40候选仅全审GR00T1项，余39未全审；新增3仓本窗查询成功。",
+      "Atlas v1 12/8 04:55:21Z与Kinex v1 04:18:49Z均早于本窗，作为上轮漏检补核，不伪装今日新增；历史审计不覆盖。",
+      "Kairos/Neso当日媒体稿不作技术首发，全球多语言检索非穷尽。",
+      "未上游训练/仿真/设备或生产D1；21:40后留下一轮。"
+    ],
+    "supplementalEvidence": [
+      {
+        "title": "Atlas技术报告",
+        "url": "https://arxiv.org/abs/2612.12474v1",
+        "publishedAt": "2026-12-08T04:55:21Z",
+        "status": "outside_window_late_verification"
+      },
+      {
+        "title": "Kinex v1",
+        "url": "https://arxiv.org/abs/2612.12448v1",
+        "publishedAt": "2026-12-08T04:18:49Z",
+        "status": "outside_window_late_verification"
+      }
+    ]
+  },
+  "previousAuditReview": {
     "windowStart": "2026-12-07T21:40:00+08:00",
     "windowEnd": "2026-12-08T21:40:00+08:00",
     "reviewedAt": "2026-12-08T21:58:46+08:00",
@@ -569,41 +631,6 @@
       "Spirit研究12/2、代码与权重12/7早于窗口，12/8厂商发稿不重计技术。",
       "中英日韩多地区覆盖非穷尽；GeoPoseAct未有作者原始链，旧补审缺口保留。",
       "未执行上游训练、仿真、设备或生产D1；21:40之后留下一轮。"
-    ]
-  },
-  "previousAuditReview": {
-    "windowStart": "2026-12-06T21:40:00+08:00",
-    "windowEnd": "2026-12-07T21:40:00+08:00",
-    "reviewedAt": "2026-12-07T22:17:01+08:00",
-    "verifiedTechnicalClusters": 0,
-    "newTechnicalClusters": 0,
-    "updatedExistingClusters": 0,
-    "researchTracks": {
-      "EmbodiedAgent": {
-        "status": "no_verified_change",
-        "newClusters": 0
-      },
-      "EmbodiedLargeModels": {
-        "status": "no_verified_change",
-        "newClusters": 0
-      }
-    },
-    "deduplicatedTrackClusters": 0,
-    "lineages": {
-      "StanfordVL": "no_verified_change",
-      "WorldLabs": "no_verified_change",
-      "AMI": "no_verified_change",
-      "MetaHistorical": "no_verified_change"
-    },
-    "verifiedJobCount": 0,
-    "verifiedInterviewCount": 0,
-    "curriculumChanged": false,
-    "summary": "两专项与双团队各分支均无已验证新增，杭州上海可靠新JD/面经各0；新备12/12既定课，不改纲。",
-    "limitations": [
-      "12仓24端点成功空；额外EmbodiedLab本窗提交空，最新11/20。",
-      "与前轮重叠20分钟，21:40后发布留下一轮。",
-      "全球多语言检索非穷尽；AgentHOI/EmbodiedLab有限补核，cloth/Ash/EviPilot完整补审仍缺。",
-      "未运行上游训练/仿真/设备；抓取日、活动日、聚合统计不计首发。"
     ]
   },
   "earlierSameDayAuditReview": {
@@ -775,11 +802,11 @@
     "curriculumChanged": false
   },
   "currentAudit": {
-    "windowStart": "2026-12-07T21:40:00+08:00",
-    "windowEnd": "2026-12-08T21:40:00+08:00",
-    "reviewedAt": "2026-12-08T21:58:46+08:00",
-    "verifiedTechnicalClusters": 2,
-    "newTechnicalClusters": 2,
+    "windowStart": "2026-12-08T21:40:00+08:00",
+    "windowEnd": "2026-12-09T21:40:00+08:00",
+    "reviewedAt": "2026-12-09T22:22:45+08:00",
+    "verifiedTechnicalClusters": 1,
+    "newTechnicalClusters": 1,
     "updatedExistingClusters": 0,
     "researchTracks": {
       "EmbodiedAgent": {
@@ -801,12 +828,26 @@
     "verifiedJobCount": 0,
     "verifiedInterviewCount": 0,
     "curriculumChanged": false,
-    "summary": "工程修复2簇；两专项及双团队无已验证新增，Spirit v1.8窗外工件补核；新备12/13，不改纲。",
+    "summary": "工程修复1簇；两专项与双团队本窗无已验证新增，补核窗外Atlas技术报告/Kinex；新备12/14，不改纲。",
     "limitations": [
-      "12仓24端点最终成功，37候选只全审2项，余35待核。",
-      "Spirit研究12/2、代码与权重12/7早于窗口，12/8厂商发稿不重计技术。",
-      "中英日韩多地区覆盖非穷尽；GeoPoseAct未有作者原始链，旧补审缺口保留。",
-      "未执行上游训练、仿真、设备或生产D1；21:40之后留下一轮。"
+      "12仓24端点成功，40候选仅全审GR00T1项，余39未全审；新增3仓本窗查询成功。",
+      "Atlas v1 12/8 04:55:21Z与Kinex v1 04:18:49Z均早于本窗，作为上轮漏检补核，不伪装今日新增；历史审计不覆盖。",
+      "Kairos/Neso当日媒体稿不作技术首发，全球多语言检索非穷尽。",
+      "未上游训练/仿真/设备或生产D1；21:40后留下一轮。"
+    ],
+    "supplementalEvidence": [
+      {
+        "title": "Atlas技术报告",
+        "url": "https://arxiv.org/abs/2612.12474v1",
+        "publishedAt": "2026-12-08T04:55:21Z",
+        "status": "outside_window_late_verification"
+      },
+      {
+        "title": "Kinex v1",
+        "url": "https://arxiv.org/abs/2612.12448v1",
+        "publishedAt": "2026-12-08T04:18:49Z",
+        "status": "outside_window_late_verification"
+      }
     ]
   }
 }
