@@ -1,8 +1,33 @@
 {
-  "updatedAt": "2026-12-09T22:22:45+08:00",
+  "updatedAt": "2026-12-10T22:22:05+08:00",
   "status": "updated",
-  "summary": "新备12/14三课、未来5天齐；GR00T评测修复1簇，Atlas与Kinex窗外补核。",
+  "summary": "新备12/15三课，未来五天齐；RDE双标研究1项，LeRobot工程1簇，双团队无核得新增。",
   "items": [
+    {
+      "type": "research",
+      "title": "RDE v1：代码与笔记跨日改进，独立物理裁判验收",
+      "source": "Alibaba Token Foundry / Tencent / UCAS",
+      "publishedAt": "2026-12-09T17:36:59Z",
+      "url": "https://arxiv.org/abs/2612.15352v1",
+      "signals": [
+        "具身Agent与大模型双标合并1项；nav/motors控制MuJoCo，非真机、不强制下调VLA。",
+        "论文GPT-6.2 Astra/Sol与Qwen等；日内状态连续、每日场景重置，笔记代码保留。"
+      ],
+      "decision": "12/15裁判隔离选读、12/18泛化与毕业项目；未运行作者环境，不改纲。"
+    },
+    {
+      "type": "research",
+      "title": "LeRobot可选保存驱动裁剪后发送命令",
+      "source": "Hugging Face / LeRobot开源社区",
+      "publishedAt": "2026-12-09T14:20:51Z",
+      "commitSha": "a3dd48a161e2da6da1db01f9143e46e412ac063b",
+      "url": "https://github.com/huggingface/lerobot/commit/a3dd48a161e2da6da1db01f9143e46e412ac063b",
+      "signals": [
+        "三文件patch全读，record_sent_action默认False，opt-in才记录send_action返回值；需字段/单位匹配。",
+        "发送命令不是测量运动，不自动保留请求/发送双列；未运行作者mock或设备。"
+      ],
+      "decision": "工程1簇，12/20回归与毕业采集复查；不计Agent/大模型新成果。"
+    },
     {
       "type": "research",
       "title": "GR00T并行评测固定各环境有效episode配额",
@@ -550,6 +575,42 @@
     }
   ],
   "auditReview": {
+    "windowStart": "2026-12-09T21:40:00+08:00",
+    "windowEnd": "2026-12-10T21:40:00+08:00",
+    "reviewedAt": "2026-12-10T22:22:05+08:00",
+    "verifiedTechnicalClusters": 2,
+    "newTechnicalClusters": 2,
+    "updatedExistingClusters": 0,
+    "researchTracks": {
+      "EmbodiedAgent": {
+        "status": "verified_change",
+        "newClusters": 1,
+        "evidenceUrl": "https://arxiv.org/abs/2612.15352v1"
+      },
+      "EmbodiedLargeModels": {
+        "status": "verified_change",
+        "newClusters": 1,
+        "evidenceUrl": "https://arxiv.org/abs/2612.15352v1"
+      }
+    },
+    "deduplicatedTrackClusters": 1,
+    "lineages": {
+      "StanfordVL": "no_verified_change",
+      "WorldLabs": "no_verified_change",
+      "AMI": "no_verified_change",
+      "MetaHistorical": "no_verified_change"
+    },
+    "verifiedJobCount": 0,
+    "verifiedInterviewCount": 0,
+    "curriculumChanged": false,
+    "summary": "新备12/15三课；RDE双标研究1与LeRobot工程1，双团队无核得新增，不改纲。",
+    "limitations": [
+      "51提交仅全审1，余50待核；12仓24端点重试后成功。",
+      "RDE非真机、未复现，Qwen精确部署ID/全部统计与裁判源码待核。",
+      "全球非穷尽；21:40后留下一轮；历史待核候选保留。"
+    ]
+  },
+  "previousAuditReview": {
     "windowStart": "2026-12-08T21:40:00+08:00",
     "windowEnd": "2026-12-09T21:40:00+08:00",
     "reviewedAt": "2026-12-09T22:22:45+08:00",
@@ -596,41 +657,6 @@
         "publishedAt": "2026-12-08T04:18:49Z",
         "status": "outside_window_late_verification"
       }
-    ]
-  },
-  "previousAuditReview": {
-    "windowStart": "2026-12-07T21:40:00+08:00",
-    "windowEnd": "2026-12-08T21:40:00+08:00",
-    "reviewedAt": "2026-12-08T21:58:46+08:00",
-    "verifiedTechnicalClusters": 2,
-    "newTechnicalClusters": 2,
-    "updatedExistingClusters": 0,
-    "researchTracks": {
-      "EmbodiedAgent": {
-        "status": "no_verified_change",
-        "newClusters": 0
-      },
-      "EmbodiedLargeModels": {
-        "status": "no_verified_change",
-        "newClusters": 0
-      }
-    },
-    "deduplicatedTrackClusters": 0,
-    "lineages": {
-      "StanfordVL": "no_verified_change",
-      "WorldLabs": "no_verified_change",
-      "AMI": "no_verified_change",
-      "MetaHistorical": "no_verified_change"
-    },
-    "verifiedJobCount": 0,
-    "verifiedInterviewCount": 0,
-    "curriculumChanged": false,
-    "summary": "工程修复2簇；两专项及双团队无已验证新增，Spirit v1.8窗外工件补核；新备12/13，不改纲。",
-    "limitations": [
-      "12仓24端点最终成功，37候选只全审2项，余35待核。",
-      "Spirit研究12/2、代码与权重12/7早于窗口，12/8厂商发稿不重计技术。",
-      "中英日韩多地区覆盖非穷尽；GeoPoseAct未有作者原始链，旧补审缺口保留。",
-      "未执行上游训练、仿真、设备或生产D1；21:40之后留下一轮。"
     ]
   },
   "earlierSameDayAuditReview": {
@@ -802,23 +828,25 @@
     "curriculumChanged": false
   },
   "currentAudit": {
-    "windowStart": "2026-12-08T21:40:00+08:00",
-    "windowEnd": "2026-12-09T21:40:00+08:00",
-    "reviewedAt": "2026-12-09T22:22:45+08:00",
-    "verifiedTechnicalClusters": 1,
-    "newTechnicalClusters": 1,
+    "windowStart": "2026-12-09T21:40:00+08:00",
+    "windowEnd": "2026-12-10T21:40:00+08:00",
+    "reviewedAt": "2026-12-10T22:22:05+08:00",
+    "verifiedTechnicalClusters": 2,
+    "newTechnicalClusters": 2,
     "updatedExistingClusters": 0,
     "researchTracks": {
       "EmbodiedAgent": {
-        "status": "no_verified_change",
-        "newClusters": 0
+        "status": "verified_change",
+        "newClusters": 1,
+        "evidenceUrl": "https://arxiv.org/abs/2612.15352v1"
       },
       "EmbodiedLargeModels": {
-        "status": "no_verified_change",
-        "newClusters": 0
+        "status": "verified_change",
+        "newClusters": 1,
+        "evidenceUrl": "https://arxiv.org/abs/2612.15352v1"
       }
     },
-    "deduplicatedTrackClusters": 0,
+    "deduplicatedTrackClusters": 1,
     "lineages": {
       "StanfordVL": "no_verified_change",
       "WorldLabs": "no_verified_change",
@@ -828,26 +856,11 @@
     "verifiedJobCount": 0,
     "verifiedInterviewCount": 0,
     "curriculumChanged": false,
-    "summary": "工程修复1簇；两专项与双团队本窗无已验证新增，补核窗外Atlas技术报告/Kinex；新备12/14，不改纲。",
+    "summary": "新备12/15三课；RDE双标研究1与LeRobot工程1，双团队无核得新增，不改纲。",
     "limitations": [
-      "12仓24端点成功，40候选仅全审GR00T1项，余39未全审；新增3仓本窗查询成功。",
-      "Atlas v1 12/8 04:55:21Z与Kinex v1 04:18:49Z均早于本窗，作为上轮漏检补核，不伪装今日新增；历史审计不覆盖。",
-      "Kairos/Neso当日媒体稿不作技术首发，全球多语言检索非穷尽。",
-      "未上游训练/仿真/设备或生产D1；21:40后留下一轮。"
-    ],
-    "supplementalEvidence": [
-      {
-        "title": "Atlas技术报告",
-        "url": "https://arxiv.org/abs/2612.12474v1",
-        "publishedAt": "2026-12-08T04:55:21Z",
-        "status": "outside_window_late_verification"
-      },
-      {
-        "title": "Kinex v1",
-        "url": "https://arxiv.org/abs/2612.12448v1",
-        "publishedAt": "2026-12-08T04:18:49Z",
-        "status": "outside_window_late_verification"
-      }
+      "51提交仅全审1，余50待核；12仓24端点重试后成功。",
+      "RDE非真机、未复现，Qwen精确部署ID/全部统计与裁判源码待核。",
+      "全球非穷尽；21:40后留下一轮；历史待核候选保留。"
     ]
   }
 }
