@@ -1,8 +1,33 @@
 {
-  "updatedAt": "2026-12-10T22:22:05+08:00",
+  "updatedAt": "2026-12-11T22:30:26+08:00",
   "status": "updated",
-  "summary": "新备12/15三课，未来五天齐；RDE双标研究1项，LeRobot工程1簇，双团队无核得新增。",
+  "summary": "新备12/16三课；OpenSauce双标研究1、StanfordVL流体修复1；World Labs与LeCun线无核得新增，不改纲。",
   "items": [
+    {
+      "type": "research",
+      "title": "OpenSauce v1：技能适配后冻结程序并独立测试",
+      "source": "OpenSauce联合作者团队（CASIA等高校与产业机构）",
+      "publishedAt": "2026-12-10T16:48:52Z",
+      "url": "https://arxiv.org/abs/2612.17072v1",
+      "signals": [
+        "具身Agent/大模型双标合并1；gpt-6.1-sol high开发适配，程序经目标平台接口执行，不强制VLA。",
+        "仿真、sim-to-real及real-to-real分开；受监督真机尝试，正式对比rollout不再调用编码Agent。"
+      ],
+      "decision": "12/16开发测试隔离选读，后续毕业项目复查工件与安全；未复现，不改纲。"
+    },
+    {
+      "type": "research",
+      "title": "StanfordVL Newton流体：每步投影渗入碰撞体粒子",
+      "source": "StanfordVL / BEHAVIOR-1K开源社区",
+      "publishedAt": "2026-12-10T22:44:12Z",
+      "commitSha": "5de8654790f8dd6d1d350e6186ef2aee3534477e",
+      "url": "https://github.com/StanfordVL/BEHAVIOR-1K/commit/5de8654790f8dd6d1d350e6186ef2aee3534477e",
+      "signals": [
+        "单文件完整patch实读，四分之一voxel阈值；耦合投影使用全局body状态，运动学体按速度推进后求投影。",
+        "环境动力学修复，非新策略/模型结果；作者物理套件观察未在本机复现。"
+      ],
+      "decision": "李飞飞相关StanfordVL分支新增1；12/16环境版本与12/20回归关联，不归World Labs、不改纲。"
+    },
     {
       "type": "research",
       "title": "RDE v1：代码与笔记跨日改进，独立物理裁判验收",
@@ -611,23 +636,25 @@
     ]
   },
   "previousAuditReview": {
-    "windowStart": "2026-12-08T21:40:00+08:00",
-    "windowEnd": "2026-12-09T21:40:00+08:00",
-    "reviewedAt": "2026-12-09T22:22:45+08:00",
-    "verifiedTechnicalClusters": 1,
-    "newTechnicalClusters": 1,
+    "windowStart": "2026-12-09T21:40:00+08:00",
+    "windowEnd": "2026-12-10T21:40:00+08:00",
+    "reviewedAt": "2026-12-10T22:22:05+08:00",
+    "verifiedTechnicalClusters": 2,
+    "newTechnicalClusters": 2,
     "updatedExistingClusters": 0,
     "researchTracks": {
       "EmbodiedAgent": {
-        "status": "no_verified_change",
-        "newClusters": 0
+        "status": "verified_change",
+        "newClusters": 1,
+        "evidenceUrl": "https://arxiv.org/abs/2612.15352v1"
       },
       "EmbodiedLargeModels": {
-        "status": "no_verified_change",
-        "newClusters": 0
+        "status": "verified_change",
+        "newClusters": 1,
+        "evidenceUrl": "https://arxiv.org/abs/2612.15352v1"
       }
     },
-    "deduplicatedTrackClusters": 0,
+    "deduplicatedTrackClusters": 1,
     "lineages": {
       "StanfordVL": "no_verified_change",
       "WorldLabs": "no_verified_change",
@@ -637,26 +664,11 @@
     "verifiedJobCount": 0,
     "verifiedInterviewCount": 0,
     "curriculumChanged": false,
-    "summary": "工程修复1簇；两专项与双团队本窗无已验证新增，补核窗外Atlas技术报告/Kinex；新备12/14，不改纲。",
+    "summary": "新备12/15三课；RDE双标研究1与LeRobot工程1，双团队无核得新增，不改纲。",
     "limitations": [
-      "12仓24端点成功，40候选仅全审GR00T1项，余39未全审；新增3仓本窗查询成功。",
-      "Atlas v1 12/8 04:55:21Z与Kinex v1 04:18:49Z均早于本窗，作为上轮漏检补核，不伪装今日新增；历史审计不覆盖。",
-      "Kairos/Neso当日媒体稿不作技术首发，全球多语言检索非穷尽。",
-      "未上游训练/仿真/设备或生产D1；21:40后留下一轮。"
-    ],
-    "supplementalEvidence": [
-      {
-        "title": "Atlas技术报告",
-        "url": "https://arxiv.org/abs/2612.12474v1",
-        "publishedAt": "2026-12-08T04:55:21Z",
-        "status": "outside_window_late_verification"
-      },
-      {
-        "title": "Kinex v1",
-        "url": "https://arxiv.org/abs/2612.12448v1",
-        "publishedAt": "2026-12-08T04:18:49Z",
-        "status": "outside_window_late_verification"
-      }
+      "51提交仅全审1，余50待核；12仓24端点重试后成功。",
+      "RDE非真机、未复现，Qwen精确部署ID/全部统计与裁判源码待核。",
+      "全球非穷尽；21:40后留下一轮；历史待核候选保留。"
     ]
   },
   "earlierSameDayAuditReview": {
@@ -828,9 +840,9 @@
     "curriculumChanged": false
   },
   "currentAudit": {
-    "windowStart": "2026-12-09T21:40:00+08:00",
-    "windowEnd": "2026-12-10T21:40:00+08:00",
-    "reviewedAt": "2026-12-10T22:22:05+08:00",
+    "windowStart": "2026-12-10T21:40:00+08:00",
+    "windowEnd": "2026-12-11T21:40:00+08:00",
+    "reviewedAt": "2026-12-11T22:30:26+08:00",
     "verifiedTechnicalClusters": 2,
     "newTechnicalClusters": 2,
     "updatedExistingClusters": 0,
@@ -838,17 +850,17 @@
       "EmbodiedAgent": {
         "status": "verified_change",
         "newClusters": 1,
-        "evidenceUrl": "https://arxiv.org/abs/2612.15352v1"
+        "evidenceUrl": "https://arxiv.org/abs/2612.17072v1"
       },
       "EmbodiedLargeModels": {
         "status": "verified_change",
         "newClusters": 1,
-        "evidenceUrl": "https://arxiv.org/abs/2612.15352v1"
+        "evidenceUrl": "https://arxiv.org/abs/2612.17072v1"
       }
     },
     "deduplicatedTrackClusters": 1,
     "lineages": {
-      "StanfordVL": "no_verified_change",
+      "StanfordVL": "verified_change",
       "WorldLabs": "no_verified_change",
       "AMI": "no_verified_change",
       "MetaHistorical": "no_verified_change"
@@ -856,11 +868,12 @@
     "verifiedJobCount": 0,
     "verifiedInterviewCount": 0,
     "curriculumChanged": false,
-    "summary": "新备12/15三课；RDE双标研究1与LeRobot工程1，双团队无核得新增，不改纲。",
+    "summary": "新备12/16三课；OpenSauce双标研究1、StanfordVL流体修复1；World Labs与LeCun线无核得新增，不改纲。",
     "limitations": [
-      "51提交仅全审1，余50待核；12仓24端点重试后成功。",
-      "RDE非真机、未复现，Qwen精确部署ID/全部统计与裁判源码待核。",
-      "全球非穷尽；21:40后留下一轮；历史待核候选保留。"
+      "12仓24端点成功；35提交仅全审流体1，余34及1release未完整机制核验，renderer47文件只部分阅读。",
+      "OpenSauce独立部署/模型接口已核，全部结果与开源工件未完整核验，无本轮仿真或真机复现。",
+      "COMPASS方法已读但全部评测/工件未全核，暂列候选；全球非穷尽，日/韩检索无核得新增。",
+      "历史未审提交、RDE具体Qwen ID与旧候选继续待核；21:40后留下一轮。"
     ]
   }
 }

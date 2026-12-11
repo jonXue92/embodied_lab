@@ -1,0 +1,342 @@
+[
+  {
+    "repo": "StanfordVL/BEHAVIOR-1K",
+    "kind": "commits",
+    "rows": [
+      {
+        "sha": "5de8654790f8dd6d1d350e6186ef2aee3534477e",
+        "time": "2026-12-10T22:44:12Z",
+        "title": "Push fluid that sank into a collider back out after each Newton MPM step (#2412)",
+        "url": "https://github.com/StanfordVL/BEHAVIOR-1K/commit/5de8654790f8dd6d1d350e6186ef2aee3534477e"
+      },
+      {
+        "sha": "46a86bd9708d2a39bbeeb16c8c23cf52ee7cfe4c",
+        "time": "2026-12-10T19:59:38Z",
+        "title": "Add a CUDA Warp renderer for Newton (#2404)",
+        "url": "https://github.com/StanfordVL/BEHAVIOR-1K/commit/46a86bd9708d2a39bbeeb16c8c23cf52ee7cfe4c"
+      }
+    ]
+  },
+  {
+    "repo": "StanfordVL/BEHAVIOR-1K",
+    "kind": "releases",
+    "rows": []
+  },
+  {
+    "repo": "facebookresearch/vjepa2",
+    "kind": "commits",
+    "rows": []
+  },
+  {
+    "repo": "facebookresearch/vjepa2",
+    "kind": "releases",
+    "rows": []
+  },
+  {
+    "repo": "facebookresearch/jepa-wms",
+    "kind": "commits",
+    "rows": []
+  },
+  {
+    "repo": "facebookresearch/jepa-wms",
+    "kind": "releases",
+    "rows": []
+  },
+  {
+    "repo": "huggingface/lerobot",
+    "kind": "commits",
+    "rows": [
+      {
+        "sha": "09227cf4ec76287a2a3858645b532418b799cdf1",
+        "time": "2026-12-10T16:23:43Z",
+        "title": "chore(dependencies): bump hf_libero floor version (#5689)",
+        "url": "https://github.com/huggingface/lerobot/commit/09227cf4ec76287a2a3858645b532418b799cdf1"
+      },
+      {
+        "sha": "d88a96edf6b07b5a2758ec167b83fa238305c692",
+        "time": "2026-12-10T16:23:22Z",
+        "title": "chore(dependencies): Bump lerobot to 0.7.2 (#5694)",
+        "url": "https://github.com/huggingface/lerobot/commit/d88a96edf6b07b5a2758ec167b83fa238305c692"
+      },
+      {
+        "sha": "059f344f98de95cbe221819b7d62683f9a4a43c6",
+        "time": "2026-12-10T15:20:33Z",
+        "title": "chore(dependencies): update uv.lock (#5685)",
+        "url": "https://github.com/huggingface/lerobot/commit/059f344f98de95cbe221819b7d62683f9a4a43c6"
+      },
+      {
+        "sha": "2ad4c023d7d1cfeab543de4738fe1af1de2fedf1",
+        "time": "2026-12-10T15:19:47Z",
+        "title": "fix(praxis): skip the last video step in the precomputed plan (#5684)",
+        "url": "https://github.com/huggingface/lerobot/commit/2ad4c023d7d1cfeab543de4738fe1af1de2fedf1"
+      }
+    ]
+  },
+  {
+    "repo": "huggingface/lerobot",
+    "kind": "releases",
+    "rows": [
+      {
+        "tag": "v0.7.1",
+        "time": "2026-12-10T15:58:04Z",
+        "url": "https://github.com/huggingface/lerobot/releases/tag/v0.7.1"
+      }
+    ]
+  },
+  {
+    "repo": "isaac-sim/IsaacLab",
+    "kind": "commits",
+    "rows": [
+      {
+        "sha": "a8b5ce6a9cc1529cb67f5e13d2e5de2575b2f483",
+        "time": "2026-12-11T12:06:35Z",
+        "title": "Move the contrib tasks that run on OVPhysX off Isaac Sim PhysX (#9584)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/a8b5ce6a9cc1529cb67f5e13d2e5de2575b2f483"
+      },
+      {
+        "sha": "558c63cb4cb6fc313b9473a44e837f0b58f01280",
+        "time": "2026-12-11T12:01:56Z",
+        "title": "Speed up Newton Dominoes startup (#9609)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/558c63cb4cb6fc313b9473a44e837f0b58f01280"
+      },
+      {
+        "sha": "49f94ef66926ad78077570a74497187de79f3967",
+        "time": "2026-12-11T12:01:04Z",
+        "title": "Restore pick-and-place keyboard controls in the Newton visualizer (#9607)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/49f94ef66926ad78077570a74497187de79f3967"
+      },
+      {
+        "sha": "92a87b9eb24eac6ba9980b671823a3dd37006673",
+        "time": "2026-12-11T11:22:09Z",
+        "title": "[Fix] Restore the Newton block-and-tackle demo (#9608)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/92a87b9eb24eac6ba9980b671823a3dd37006673"
+      },
+      {
+        "sha": "15bf3e4ce2a7fb620bc1ed769d90ab219562f869",
+        "time": "2026-12-11T10:25:07Z",
+        "title": "Fix repeated objects terrain placing objects past the tile edge and onto the platform (#9577)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/15bf3e4ce2a7fb620bc1ed769d90ab219562f869"
+      },
+      {
+        "sha": "5ee3081e963fec73ccc37fc1f6ed38f86ab368c2",
+        "time": "2026-12-11T10:09:31Z",
+        "title": "Fix recording scripts crashing on output files without a directory (#9587)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/5ee3081e963fec73ccc37fc1f6ed38f86ab368c2"
+      },
+      {
+        "sha": "a89efba8b5395cf6a30adb07daa99b5f3d4ddbe8",
+        "time": "2026-12-11T09:49:53Z",
+        "title": "Re-register Newton marker meshes after a viewer model rebind (#9611)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/a89efba8b5395cf6a30adb07daa99b5f3d4ddbe8"
+      },
+      {
+        "sha": "9b1667da850d5427cf04ce10dd951827c2c17392",
+        "time": "2026-12-11T08:25:44Z",
+        "title": "Fix stack instance-randomize focus tracking on partial resets and its pre-reset observation shapes (#9573)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/9b1667da850d5427cf04ce10dd951827c2c17392"
+      },
+      {
+        "sha": "083bc2c8d60100e6db1a21da04693f47c48410f6",
+        "time": "2026-12-11T07:22:23Z",
+        "title": "MDP2 Part 4 (#9530)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/083bc2c8d60100e6db1a21da04693f47c48410f6"
+      },
+      {
+        "sha": "42dc4e52e33a325d4ac64774d30664dfe189caa3",
+        "time": "2026-12-11T06:31:15Z",
+        "title": "Add torso-contact termination to Asimov-1 velocity task (#9415)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/42dc4e52e33a325d4ac64774d30664dfe189caa3"
+      },
+      {
+        "sha": "d6cee39933075c3245e13108b52d077ace262bc9",
+        "time": "2026-12-11T06:24:28Z",
+        "title": "[MDP2] Add external terms and groups of worlds that step on their own (#9546)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/d6cee39933075c3245e13108b52d077ace262bc9"
+      },
+      {
+        "sha": "23b8369b089dbb19e8abbb11bc5a89dcad8d4c44",
+        "time": "2026-12-11T05:10:08Z",
+        "title": "[CI][Auto Version Bump] Compile changelog fragments (schedule)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/23b8369b089dbb19e8abbb11bc5a89dcad8d4c44"
+      },
+      {
+        "sha": "eac0e760e20e98fce209790fe54b5e2d996dd787",
+        "time": "2026-12-11T05:07:35Z",
+        "title": "[Fix] Take OVPhysX joint friction from the robots' actuators (#9594)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/eac0e760e20e98fce209790fe54b5e2d996dd787"
+      },
+      {
+        "sha": "0926c5c0463464a42d7bf86441dd50defa54d1f7",
+        "time": "2026-12-11T04:00:53Z",
+        "title": "[Fix] End each registration with its owner so dropped scenes free their entities (#9574)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/0926c5c0463464a42d7bf86441dd50defa54d1f7"
+      },
+      {
+        "sha": "583c921455727df2f4aa87b99149daa5c398495b",
+        "time": "2026-12-11T03:26:25Z",
+        "title": "Fix LEAPP TorchScript policy capture on CUDA (#9599)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/583c921455727df2f4aa87b99149daa5c398495b"
+      },
+      {
+        "sha": "7af86279da3a76b661d97e12edf9b124a84f153e",
+        "time": "2026-12-11T02:22:18Z",
+        "title": "[Fix] Raise TensorDict to 0.15.7 and TorchRL to 0.15.0 to drop orjson (#9601)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/7af86279da3a76b661d97e12edf9b124a84f153e"
+      },
+      {
+        "sha": "1a66c01073af1e848e8636746c6b2a3ac4f56486",
+        "time": "2026-12-11T01:56:28Z",
+        "title": "Add scene-owned declarative collision filtering (#7636)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/1a66c01073af1e848e8636746c6b2a3ac4f56486"
+      },
+      {
+        "sha": "4435fc0ed0ae5ed925ca7f6614c611b6ce16d6b8",
+        "time": "2026-12-11T01:52:52Z",
+        "title": "Add MicroDuck motion tracking with Newton (#9056)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/4435fc0ed0ae5ed925ca7f6614c611b6ce16d6b8"
+      },
+      {
+        "sha": "7a747bd0624c493323cf2a778b71357c637885db",
+        "time": "2026-12-11T01:51:38Z",
+        "title": "[Docs] Use HTTPS clone URLs in the asset import guide (#9589)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/7a747bd0624c493323cf2a778b71357c637885db"
+      },
+      {
+        "sha": "a6eb6f014252578b9b722514a917add2a9d14d6f",
+        "time": "2026-12-11T01:50:22Z",
+        "title": "[Fix] Render OVRTX markers from USD files at their real size (#9588)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/a6eb6f014252578b9b722514a917add2a9d14d6f"
+      },
+      {
+        "sha": "729e9a19d57aba9a2b6702741720e6a93c595baa",
+        "time": "2026-12-11T01:23:27Z",
+        "title": "Install LEAPP 0.9.0 from PyPI (#9592)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/729e9a19d57aba9a2b6702741720e6a93c595baa"
+      },
+      {
+        "sha": "6356f99976bb8bece08615f2e922eea67ad1f2a6",
+        "time": "2026-12-11T00:21:29Z",
+        "title": "Migrate Kamino task presets to SCC (#9581)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/6356f99976bb8bece08615f2e922eea67ad1f2a6"
+      },
+      {
+        "sha": "8a8e9d6c1e14426b4fd4e4e874d544b8b41f5b86",
+        "time": "2026-12-10T23:55:13Z",
+        "title": "[Fix] Raise certifi, Hydra and Transformers to security releases (#9593)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/8a8e9d6c1e14426b4fd4e4e874d544b8b41f5b86"
+      },
+      {
+        "sha": "b4818be3fb469435b37388483008b260caec8263",
+        "time": "2026-12-10T23:47:16Z",
+        "title": "Fix kit-less CI migration gaps (#9585)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/b4818be3fb469435b37388483008b260caec8263"
+      },
+      {
+        "sha": "66dc35ea8e45b68dc00a625d5e7c6fa7898ae0cf",
+        "time": "2026-12-10T23:38:48Z",
+        "title": "Index Newton actuator parameters directly for group access (#9575)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/66dc35ea8e45b68dc00a625d5e7c6fa7898ae0cf"
+      },
+      {
+        "sha": "97382f05f9647263f4061f8dd804195027829c1c",
+        "time": "2026-12-10T22:28:21Z",
+        "title": "Remove the Kit visualizer, livestreaming and Kit GUI (#9569)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/97382f05f9647263f4061f8dd804195027829c1c"
+      },
+      {
+        "sha": "74b8100a4a49195ef3a2141e121d7c10553ea9e5",
+        "time": "2026-12-10T18:47:22Z",
+        "title": "Remove the Kit paths from teleop, the Newton site view and the project template (#9560)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/74b8100a4a49195ef3a2141e121d7c10553ea9e5"
+      }
+    ]
+  },
+  {
+    "repo": "isaac-sim/IsaacLab",
+    "kind": "releases",
+    "rows": []
+  },
+  {
+    "repo": "NVIDIA/Isaac-GR00T",
+    "kind": "commits",
+    "rows": []
+  },
+  {
+    "repo": "NVIDIA/Isaac-GR00T",
+    "kind": "releases",
+    "rows": []
+  },
+  {
+    "repo": "Physical-Intelligence/openpi",
+    "kind": "commits",
+    "rows": []
+  },
+  {
+    "repo": "Physical-Intelligence/openpi",
+    "kind": "releases",
+    "rows": []
+  },
+  {
+    "repo": "Robbyant/lingbot-vla",
+    "kind": "commits",
+    "rows": []
+  },
+  {
+    "repo": "Robbyant/lingbot-vla",
+    "kind": "releases",
+    "rows": []
+  },
+  {
+    "repo": "Robbyant/lingbot-world",
+    "kind": "commits",
+    "rows": []
+  },
+  {
+    "repo": "Robbyant/lingbot-world",
+    "kind": "releases",
+    "rows": []
+  },
+  {
+    "repo": "MINT-SJTU/Evo-RL",
+    "kind": "commits",
+    "rows": []
+  },
+  {
+    "repo": "MINT-SJTU/Evo-RL",
+    "kind": "releases",
+    "rows": []
+  },
+  {
+    "repo": "OpenSenseNova/SenseNova-RoboRSI",
+    "kind": "commits",
+    "rows": []
+  },
+  {
+    "repo": "OpenSenseNova/SenseNova-RoboRSI",
+    "kind": "releases",
+    "rows": []
+  },
+  {
+    "repo": "DAGroup-PKU/PyRUA-Lean",
+    "kind": "commits",
+    "rows": [
+      {
+        "sha": "81ed245d57cf446d68714ff5f59b33ed20d05acd",
+        "time": "2026-12-10T18:55:14Z",
+        "title": "Merge pull request #13 from DAGroup-PKU/rsijudge-listing",
+        "url": "https://github.com/DAGroup-PKU/PyRUA-Lean/commit/81ed245d57cf446d68714ff5f59b33ed20d05acd"
+      },
+      {
+        "sha": "9df418cfcbcde81be6befc6b810875e89dc0aa95",
+        "time": "2026-12-10T14:32:57Z",
+        "title": "README: WeChat group QR code above the teaser; Incoming says PyRUA-Coder 1.0 is coming soon",
+        "url": "https://github.com/DAGroup-PKU/PyRUA-Lean/commit/9df418cfcbcde81be6befc6b810875e89dc0aa95"
+      }
+    ]
+  },
+  {
+    "repo": "DAGroup-PKU/PyRUA-Lean",
+    "kind": "releases",
+    "rows": []
+  }
+]
