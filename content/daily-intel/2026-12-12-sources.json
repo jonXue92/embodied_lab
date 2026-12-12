@@ -1,0 +1,295 @@
+[
+  {
+    "repo": "StanfordVL/BEHAVIOR-1K",
+    "kind": "commits",
+    "rows": [
+      {
+        "sha": "149a118cf88613513c212cd89814d6bb71b898c2",
+        "time": "2026-12-12T06:53:59Z",
+        "title": "Hold placed Newton cloth particles through the whole og.sim.step() (#2406)",
+        "url": "https://github.com/StanfordVL/BEHAVIOR-1K/commit/149a118cf88613513c212cd89814d6bb71b898c2"
+      },
+      {
+        "sha": "c787aa73976868d23452550e101f5e316258689c",
+        "time": "2026-12-12T05:55:37Z",
+        "title": "Push fluid out of colliders on the cloth path too (#2416)",
+        "url": "https://github.com/StanfordVL/BEHAVIOR-1K/commit/c787aa73976868d23452550e101f5e316258689c"
+      }
+    ]
+  },
+  {
+    "repo": "StanfordVL/BEHAVIOR-1K",
+    "kind": "releases",
+    "rows": []
+  },
+  {
+    "repo": "facebookresearch/vjepa2",
+    "kind": "commits",
+    "rows": []
+  },
+  {
+    "repo": "facebookresearch/vjepa2",
+    "kind": "releases",
+    "rows": []
+  },
+  {
+    "repo": "facebookresearch/jepa-wms",
+    "kind": "commits",
+    "rows": []
+  },
+  {
+    "repo": "facebookresearch/jepa-wms",
+    "kind": "releases",
+    "rows": []
+  },
+  {
+    "repo": "huggingface/lerobot",
+    "kind": "commits",
+    "rows": []
+  },
+  {
+    "repo": "huggingface/lerobot",
+    "kind": "releases",
+    "rows": []
+  },
+  {
+    "repo": "isaac-sim/IsaacLab",
+    "kind": "commits",
+    "rows": [
+      {
+        "sha": "41eeb382e22f195d84ecc447c31c989cbaf67f6b",
+        "time": "2026-12-12T09:02:55Z",
+        "title": "Fix Newton root state for world-jointed articulations (#9579)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/41eeb382e22f195d84ecc447c31c989cbaf67f6b"
+      },
+      {
+        "sha": "949c716b74a70ada22faf1387e4a392ba5f0196f",
+        "time": "2026-12-12T07:33:18Z",
+        "title": "Fix the Newton visualizer keyboard capture check (#9654)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/949c716b74a70ada22faf1387e4a392ba5f0196f"
+      },
+      {
+        "sha": "5bc66ecbb855a5e84038cc25211bb072f796dd8e",
+        "time": "2026-12-12T06:55:26Z",
+        "title": "Drop the isaacsim extra so the Newton viewer gets imgui-bundle 1.93.101 (#9653)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/5bc66ecbb855a5e84038cc25211bb072f796dd8e"
+      },
+      {
+        "sha": "ffc686c5f5e4d1ee8e99e518430035d9777b5141",
+        "time": "2026-12-12T05:08:51Z",
+        "title": "[CI][Auto Version Bump] Compile changelog fragments (schedule)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/ffc686c5f5e4d1ee8e99e518430035d9777b5141"
+      },
+      {
+        "sha": "089ca25305557d749d7043da948429e9f0f5318a",
+        "time": "2026-12-12T05:02:00Z",
+        "title": "Accept warp-optix 0.4.0 license terms in the Docker license check (#9652)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/089ca25305557d749d7043da948429e9f0f5318a"
+      },
+      {
+        "sha": "7a65afdd78dd9c696fc7e9840c08cc8f4ced0005",
+        "time": "2026-12-12T02:25:41Z",
+        "title": "Trail (#6539)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/7a65afdd78dd9c696fc7e9840c08cc8f4ced0005"
+      },
+      {
+        "sha": "2d654a5939998ba252e7fe8bd46bc92355dcd731",
+        "time": "2026-12-12T01:54:55Z",
+        "title": "Correct Kamino max joint velocity docstring (#9638)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/2d654a5939998ba252e7fe8bd46bc92355dcd731"
+      },
+      {
+        "sha": "2f0992e1597c75088d921da3313b97c8b1b77e3e",
+        "time": "2026-12-12T01:28:57Z",
+        "title": "[Demo] Support Steel and full-SDF NIST playback (#9177)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/2f0992e1597c75088d921da3313b97c8b1b77e3e"
+      },
+      {
+        "sha": "6ffbbc79912500e1118a9d89a20a022b567e7001",
+        "time": "2026-12-12T01:26:08Z",
+        "title": "Fix random_choice deprecation warning firing for default spawner configs (#9631)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/6ffbbc79912500e1118a9d89a20a022b567e7001"
+      },
+      {
+        "sha": "d12d565e5575b832e8c2b88c97d68bd8c3c6b492",
+        "time": "2026-12-12T01:24:36Z",
+        "title": "[Docs] Replace the Warp tab with an MDP2 tab on the Environments page (#9628)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/d12d565e5575b832e8c2b88c97d68bd8c3c6b492"
+      },
+      {
+        "sha": "c0a8ee46f00b8a46b8d01663603d0fe1e80a47d1",
+        "time": "2026-12-12T01:22:45Z",
+        "title": "Document asset download failures behind HTTPS inspection (#9636)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/c0a8ee46f00b8a46b8d01663603d0fe1e80a47d1"
+      },
+      {
+        "sha": "b47385e31eae16db7cf3e233418be542d632dd7b",
+        "time": "2026-12-12T01:22:09Z",
+        "title": "Unify Newton solver monitoring and diagnostics (#9532)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/b47385e31eae16db7cf3e233418be542d632dd7b"
+      },
+      {
+        "sha": "4ce9ba862ea23bf7f3d77316fd867fd35e1ce836",
+        "time": "2026-12-12T01:08:20Z",
+        "title": "Author MPM collider properties through collision properties (#9510)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/4ce9ba862ea23bf7f3d77316fd867fd35e1ce836"
+      },
+      {
+        "sha": "15e3ec962235822099d4ddd26d24d3e40993d553",
+        "time": "2026-12-12T00:19:33Z",
+        "title": "Keep PyTorch determinism owned by the run that requests it (#9472)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/15e3ec962235822099d4ddd26d24d3e40993d553"
+      },
+      {
+        "sha": "261c6a7be8420e35e2edc771cd68a1249cb9bf55",
+        "time": "2026-12-11T23:57:46Z",
+        "title": "Update Newton to main for MPM collider materials (#9637)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/261c6a7be8420e35e2edc771cd68a1249cb9bf55"
+      },
+      {
+        "sha": "0e5270665afbdd39beec2e17b5ebf2440e763e0d",
+        "time": "2026-12-11T23:46:28Z",
+        "title": "Disable Kit startup while preserving the launcher CLI (#9639)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/0e5270665afbdd39beec2e17b5ebf2440e763e0d"
+      },
+      {
+        "sha": "f3512a109585fa19f9a75b97172ff88fcb430007",
+        "time": "2026-12-11T23:30:45Z",
+        "title": "[Fix] Name the ov extra for the frame-transformer example (#9624)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/f3512a109585fa19f9a75b97172ff88fcb430007"
+      },
+      {
+        "sha": "f457a1f0e56d1253ece1ed995ee81f69cf9fe80f",
+        "time": "2026-12-11T22:29:06Z",
+        "title": "Launch Newton-only demos in the headless standalone CI job (#9616)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/f457a1f0e56d1253ece1ed995ee81f69cf9fe80f"
+      },
+      {
+        "sha": "c0f676ce5cb0ea8fb57d6dbd0c42400211e0fe8d",
+        "time": "2026-12-11T22:28:49Z",
+        "title": "Remove multirotor support and Drone ARL tasks (#9617)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/c0f676ce5cb0ea8fb57d6dbd0c42400211e0fe8d"
+      },
+      {
+        "sha": "820b6e81468f57d272a2c48559c9bd2d00f76312",
+        "time": "2026-12-11T22:26:53Z",
+        "title": "Default MJWarp kinematic roots to mocap bodies (#9615)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/820b6e81468f57d272a2c48559c9bd2d00f76312"
+      },
+      {
+        "sha": "eceb56bd93801a4cb123ede13243ecb6e1288298",
+        "time": "2026-12-11T22:26:15Z",
+        "title": "Name the G1 depth student's teacher task in distillation docs (#9634)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/eceb56bd93801a4cb123ede13243ecb6e1288298"
+      },
+      {
+        "sha": "43559e4f72188ce9bffad548f90a3b6ffc8fa1e0",
+        "time": "2026-12-11T21:56:58Z",
+        "title": "Pin Newton to the 1.9.0 PyPI release (#9618)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/43559e4f72188ce9bffad548f90a3b6ffc8fa1e0"
+      },
+      {
+        "sha": "fc1f5ea4b6066913c85529761e748186f255189b",
+        "time": "2026-12-11T21:27:08Z",
+        "title": "[Docs] Make the Environments task dropdown searchable (#9429)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/fc1f5ea4b6066913c85529761e748186f255189b"
+      },
+      {
+        "sha": "5f347964e594d9d34ca5d5a687d6ccddd511b67b",
+        "time": "2026-12-11T21:03:41Z",
+        "title": "Add opt-in live OVD recording to OVPhysX (#9194)",
+        "url": "https://github.com/isaac-sim/IsaacLab/commit/5f347964e594d9d34ca5d5a687d6ccddd511b67b"
+      }
+    ]
+  },
+  {
+    "repo": "isaac-sim/IsaacLab",
+    "kind": "releases",
+    "rows": []
+  },
+  {
+    "repo": "NVIDIA/Isaac-GR00T",
+    "kind": "commits",
+    "rows": []
+  },
+  {
+    "repo": "NVIDIA/Isaac-GR00T",
+    "kind": "releases",
+    "rows": []
+  },
+  {
+    "repo": "Physical-Intelligence/openpi",
+    "kind": "commits",
+    "retryCount": 1,
+    "rows": []
+  },
+  {
+    "repo": "Physical-Intelligence/openpi",
+    "kind": "releases",
+    "retryCount": 1,
+    "rows": []
+  },
+  {
+    "repo": "Robbyant/lingbot-vla",
+    "kind": "commits",
+    "rows": []
+  },
+  {
+    "repo": "Robbyant/lingbot-vla",
+    "kind": "releases",
+    "rows": []
+  },
+  {
+    "repo": "Robbyant/lingbot-world",
+    "kind": "commits",
+    "rows": []
+  },
+  {
+    "repo": "Robbyant/lingbot-world",
+    "kind": "releases",
+    "rows": []
+  },
+  {
+    "repo": "MINT-SJTU/Evo-RL",
+    "kind": "commits",
+    "rows": []
+  },
+  {
+    "repo": "MINT-SJTU/Evo-RL",
+    "kind": "releases",
+    "rows": []
+  },
+  {
+    "repo": "OpenSenseNova/SenseNova-RoboRSI",
+    "kind": "commits",
+    "rows": []
+  },
+  {
+    "repo": "OpenSenseNova/SenseNova-RoboRSI",
+    "kind": "releases",
+    "rows": []
+  },
+  {
+    "repo": "DAGroup-PKU/PyRUA-Lean",
+    "kind": "commits",
+    "rows": [
+      {
+        "sha": "793606715c5c95c16f10a071f3b4e9b718df1461",
+        "time": "2026-12-12T04:38:54Z",
+        "title": "README: PyRUA-Lean and PyRUA-Coder 1.0 first, the other papers below",
+        "url": "https://github.com/DAGroup-PKU/PyRUA-Lean/commit/793606715c5c95c16f10a071f3b4e9b718df1461"
+      },
+      {
+        "sha": "c76c178839882b94b40c6ecd25b68b13fb4ef723",
+        "time": "2026-12-12T04:11:31Z",
+        "title": "README: PyRUA-Coder 1.0 is out (API and harness)",
+        "url": "https://github.com/DAGroup-PKU/PyRUA-Lean/commit/c76c178839882b94b40c6ecd25b68b13fb4ef723"
+      }
+    ]
+  },
+  {
+    "repo": "DAGroup-PKU/PyRUA-Lean",
+    "kind": "releases",
+    "rows": []
+  }
+]

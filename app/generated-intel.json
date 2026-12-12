@@ -1,8 +1,54 @@
 {
-  "updatedAt": "2026-12-11T22:30:26+08:00",
+  "updatedAt": "2026-12-12T22:30:00+08:00",
   "status": "updated",
-  "summary": "新备12/16三课；OpenSauce双标研究1、StanfordVL流体修复1；World Labs与LeCun线无核得新增，不改纲。",
+  "summary": "新备12/17三课；PyRUA-Coder API/harness双标发行1，StanfordVL两环境修订、IsaacLab确定性修复；World Labs及LeCun线无核得新增，不改纲。",
   "items": [
+    {
+      "type": "research",
+      "title": "PyRUA-Coder 1.0：API与harness开放，未含权重",
+      "source": "PKU DAGroup / PyRUA社区",
+      "publishedAt": "2026-12-12T04:11:31Z",
+      "url": "https://github.com/DAGroup-PKU/PyRUA-Lean/commit/c76c178839882b94b40c6ecd25b68b13fb4ef723",
+      "signals": [
+        "Agent/大模型双标合并1；Qwen3.8-27B生成Python经Robot API执行，观测回流，不下挂冻结VLA。",
+        "门户/分支只读200，需注册key且限harness请求；未调用推理，非权重/训练/真机station发布。"
+      ],
+      "decision": "12/17连续回合与演示口径选读；窗口外论文成绩不重计，不改纲。"
+    },
+    {
+      "type": "research",
+      "title": "StanfordVL布料固定点跨完整sim.step保持",
+      "source": "StanfordVL / BEHAVIOR-1K",
+      "publishedAt": "2026-12-12T06:53:59Z",
+      "url": "https://github.com/StanfordVL/BEHAVIOR-1K/commit/149a118cf88613513c212cd89814d6bb71b898c2",
+      "signals": [
+        "单文件patch全读：以sim_dt/physics_dt计数保持步数，清除VBD读取view的ACTIVE并恢复。"
+      ],
+      "decision": "12/18与12/20环境版本重评；未跑物理测试，不归World Labs。"
+    },
+    {
+      "type": "research",
+      "title": "StanfordVL流体修复扩展到cloth子步路径",
+      "source": "StanfordVL / BEHAVIOR-1K",
+      "publishedAt": "2026-12-12T05:55:37Z",
+      "url": "https://github.com/StanfordVL/BEHAVIOR-1K/commit/c787aa73976868d23452550e101f5e316258689c",
+      "signals": [
+        "旧流体簇新路径增量；子步后投影，耦合用末body状态，保留布料粒子位置速度。"
+      ],
+      "decision": "12/20回归复查，不重计昨日原修复，未运行作者物理测试。"
+    },
+    {
+      "type": "research",
+      "title": "IsaacLab普通seed不再关闭运行申请的确定性",
+      "source": "IsaacLab / NVIDIA开源社区",
+      "publishedAt": "2026-12-12T00:19:33Z",
+      "url": "https://github.com/isaac-sim/IsaacLab/commit/15e3ec962235822099d4ddd26d24d3e40993d553",
+      "signals": [
+        "16文件patch全读，运行后恢复算法/warn-only/cuDNN标志，CUBLAS配置仍保留。",
+        "作者小型双跑前后权重都相同，只证明设置生效；未执行上游测试。"
+      ],
+      "decision": "纳入12/17种子与统计独立性课程；不改纲。"
+    },
     {
       "type": "research",
       "title": "OpenSauce v1：技能适配后冻结程序并独立测试",
@@ -600,27 +646,27 @@
     }
   ],
   "auditReview": {
-    "windowStart": "2026-12-09T21:40:00+08:00",
-    "windowEnd": "2026-12-10T21:40:00+08:00",
-    "reviewedAt": "2026-12-10T22:22:05+08:00",
-    "verifiedTechnicalClusters": 2,
-    "newTechnicalClusters": 2,
-    "updatedExistingClusters": 0,
+    "windowStart": "2026-12-11T21:40:00+08:00",
+    "windowEnd": "2026-12-12T21:40:00+08:00",
+    "reviewedAt": "2026-12-12T22:30:00+08:00",
+    "verifiedTechnicalClusters": 4,
+    "newTechnicalClusters": 3,
+    "updatedExistingClusters": 1,
     "researchTracks": {
       "EmbodiedAgent": {
         "status": "verified_change",
         "newClusters": 1,
-        "evidenceUrl": "https://arxiv.org/abs/2612.15352v1"
+        "evidenceUrl": "https://github.com/DAGroup-PKU/PyRUA-Lean/commit/c76c178839882b94b40c6ecd25b68b13fb4ef723"
       },
       "EmbodiedLargeModels": {
         "status": "verified_change",
         "newClusters": 1,
-        "evidenceUrl": "https://arxiv.org/abs/2612.15352v1"
+        "evidenceUrl": "https://github.com/DAGroup-PKU/PyRUA-Lean/commit/c76c178839882b94b40c6ecd25b68b13fb4ef723"
       }
     },
     "deduplicatedTrackClusters": 1,
     "lineages": {
-      "StanfordVL": "no_verified_change",
+      "StanfordVL": "verified_change",
       "WorldLabs": "no_verified_change",
       "AMI": "no_verified_change",
       "MetaHistorical": "no_verified_change"
@@ -628,17 +674,17 @@
     "verifiedJobCount": 0,
     "verifiedInterviewCount": 0,
     "curriculumChanged": false,
-    "summary": "新备12/15三课；RDE双标研究1与LeRobot工程1，双团队无核得新增，不改纲。",
+    "summary": "新备12/17三课；PyRUA-Coder API/harness双标发行1，StanfordVL两环境修订、IsaacLab确定性修复；World Labs及LeCun线无核得新增，不改纲。",
     "limitations": [
-      "51提交仅全审1，余50待核；12仓24端点重试后成功。",
-      "RDE非真机、未复现，Qwen精确部署ID/全部统计与裁判源码待核。",
-      "全球非穷尽；21:40后留下一轮；历史待核候选保留。"
+      "12仓24端点成功，28候选提交仅审4个机制簇，PyRUA两提交合并；其余Isaac23提交未审。",
+      "API门户只读200，未注册/推理；权重、训练及真机station未公开，不把旧论文当新成果。",
+      "作者仿真/物理/真机测试未运行；全球非穷尽，历史候选仍待核。"
     ]
   },
   "previousAuditReview": {
-    "windowStart": "2026-12-09T21:40:00+08:00",
-    "windowEnd": "2026-12-10T21:40:00+08:00",
-    "reviewedAt": "2026-12-10T22:22:05+08:00",
+    "windowStart": "2026-12-10T21:40:00+08:00",
+    "windowEnd": "2026-12-11T21:40:00+08:00",
+    "reviewedAt": "2026-12-11T22:30:26+08:00",
     "verifiedTechnicalClusters": 2,
     "newTechnicalClusters": 2,
     "updatedExistingClusters": 0,
@@ -646,17 +692,17 @@
       "EmbodiedAgent": {
         "status": "verified_change",
         "newClusters": 1,
-        "evidenceUrl": "https://arxiv.org/abs/2612.15352v1"
+        "evidenceUrl": "https://arxiv.org/abs/2612.17072v1"
       },
       "EmbodiedLargeModels": {
         "status": "verified_change",
         "newClusters": 1,
-        "evidenceUrl": "https://arxiv.org/abs/2612.15352v1"
+        "evidenceUrl": "https://arxiv.org/abs/2612.17072v1"
       }
     },
     "deduplicatedTrackClusters": 1,
     "lineages": {
-      "StanfordVL": "no_verified_change",
+      "StanfordVL": "verified_change",
       "WorldLabs": "no_verified_change",
       "AMI": "no_verified_change",
       "MetaHistorical": "no_verified_change"
@@ -664,11 +710,12 @@
     "verifiedJobCount": 0,
     "verifiedInterviewCount": 0,
     "curriculumChanged": false,
-    "summary": "新备12/15三课；RDE双标研究1与LeRobot工程1，双团队无核得新增，不改纲。",
+    "summary": "新备12/16三课；OpenSauce双标研究1、StanfordVL流体修复1；World Labs与LeCun线无核得新增，不改纲。",
     "limitations": [
-      "51提交仅全审1，余50待核；12仓24端点重试后成功。",
-      "RDE非真机、未复现，Qwen精确部署ID/全部统计与裁判源码待核。",
-      "全球非穷尽；21:40后留下一轮；历史待核候选保留。"
+      "12仓24端点成功；35提交仅全审流体1，余34及1release未完整机制核验，renderer47文件只部分阅读。",
+      "OpenSauce独立部署/模型接口已核，全部结果与开源工件未完整核验，无本轮仿真或真机复现。",
+      "COMPASS方法已读但全部评测/工件未全核，暂列候选；全球非穷尽，日/韩检索无核得新增。",
+      "历史未审提交、RDE具体Qwen ID与旧候选继续待核；21:40后留下一轮。"
     ]
   },
   "earlierSameDayAuditReview": {
@@ -840,22 +887,22 @@
     "curriculumChanged": false
   },
   "currentAudit": {
-    "windowStart": "2026-12-10T21:40:00+08:00",
-    "windowEnd": "2026-12-11T21:40:00+08:00",
-    "reviewedAt": "2026-12-11T22:30:26+08:00",
-    "verifiedTechnicalClusters": 2,
-    "newTechnicalClusters": 2,
-    "updatedExistingClusters": 0,
+    "windowStart": "2026-12-11T21:40:00+08:00",
+    "windowEnd": "2026-12-12T21:40:00+08:00",
+    "reviewedAt": "2026-12-12T22:30:00+08:00",
+    "verifiedTechnicalClusters": 4,
+    "newTechnicalClusters": 3,
+    "updatedExistingClusters": 1,
     "researchTracks": {
       "EmbodiedAgent": {
         "status": "verified_change",
         "newClusters": 1,
-        "evidenceUrl": "https://arxiv.org/abs/2612.17072v1"
+        "evidenceUrl": "https://github.com/DAGroup-PKU/PyRUA-Lean/commit/c76c178839882b94b40c6ecd25b68b13fb4ef723"
       },
       "EmbodiedLargeModels": {
         "status": "verified_change",
         "newClusters": 1,
-        "evidenceUrl": "https://arxiv.org/abs/2612.17072v1"
+        "evidenceUrl": "https://github.com/DAGroup-PKU/PyRUA-Lean/commit/c76c178839882b94b40c6ecd25b68b13fb4ef723"
       }
     },
     "deduplicatedTrackClusters": 1,
@@ -868,12 +915,11 @@
     "verifiedJobCount": 0,
     "verifiedInterviewCount": 0,
     "curriculumChanged": false,
-    "summary": "新备12/16三课；OpenSauce双标研究1、StanfordVL流体修复1；World Labs与LeCun线无核得新增，不改纲。",
+    "summary": "新备12/17三课；PyRUA-Coder API/harness双标发行1，StanfordVL两环境修订、IsaacLab确定性修复；World Labs及LeCun线无核得新增，不改纲。",
     "limitations": [
-      "12仓24端点成功；35提交仅全审流体1，余34及1release未完整机制核验，renderer47文件只部分阅读。",
-      "OpenSauce独立部署/模型接口已核，全部结果与开源工件未完整核验，无本轮仿真或真机复现。",
-      "COMPASS方法已读但全部评测/工件未全核，暂列候选；全球非穷尽，日/韩检索无核得新增。",
-      "历史未审提交、RDE具体Qwen ID与旧候选继续待核；21:40后留下一轮。"
+      "12仓24端点成功，28候选提交仅审4个机制簇，PyRUA两提交合并；其余Isaac23提交未审。",
+      "API门户只读200，未注册/推理；权重、训练及真机station未公开，不把旧论文当新成果。",
+      "作者仿真/物理/真机测试未运行；全球非穷尽，历史候选仍待核。"
     ]
   }
 }
