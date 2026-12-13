@@ -1,8 +1,34 @@
 {
-  "updatedAt": "2026-12-12T22:30:00+08:00",
+  "updatedAt": "2026-12-13T21:40:33+08:00",
   "status": "updated",
-  "summary": "新备12/17三课；PyRUA-Coder API/harness双标发行1，StanfordVL两环境修订、IsaacLab确定性修复；World Labs及LeCun线无核得新增，不改纲。",
+  "summary": "新备12/18三课；核实Isaac Lab依赖升级1簇与文档澄清1项；Agent/大模型及双团队无已验证新增。",
   "items": [
+    {
+      "type": "research",
+      "title": "Isaac Lab固定Warp依赖到1.20.1",
+      "source": "Isaac Lab / NVIDIA开源社区",
+      "publishedAt": "2026-12-13T06:18:55Z",
+      "commitSha": "08aaa440ccb99b06a2ef604278c49e9456756941",
+      "url": "https://github.com/isaac-sim/IsaacLab/commit/08aaa440ccb99b06a2ef604278c49e9456756941",
+      "signals": [
+        "完整两文件patch已读：pyproject的warp-lang和tool依赖同升1.20.1，uv.lock更新版本和三平台wheel哈希。",
+        "提交标题给出确定性相机渲染动机，但本轮未审上游Warp内部修复，未实跑渲染/物理测试，不能宣称已证明确定性或策略提升。"
+      ],
+      "decision": "12/18与12/20环境版本合同及RAW对比复查；通用依赖变化，不计Agent或大模型新增，不改纲。"
+    },
+    {
+      "type": "research",
+      "title": "Isaac Lab澄清人工reset会暂停遥操作",
+      "source": "Isaac Lab / NVIDIA开源社区",
+      "publishedAt": "2026-12-13T05:30:17Z",
+      "commitSha": "ff8a0cf6c00d1c51f3cf7964e9f08bee15f1d8a1",
+      "url": "https://github.com/isaac-sim/IsaacLab/commit/ff8a0cf6c00d1c51f3cf7964e9f08bee15f1d8a1",
+      "signals": [
+        "三份文档patch全读：R/SpaceMouse右键复位并保持暂停，重复复位不恢复；在聚焦viewer按B恢复。",
+        "自动成功复位保持运行；SO-101关节镜像需先对齐leader与follower复位姿态。仅文档澄清，未改执行代码或验证设备，不计新运行时能力。"
+      ],
+      "decision": "后续12/19与12/23安全课备课时复查；本轮不修改历史课程，不执行遥操作。"
+    },
     {
       "type": "research",
       "title": "PyRUA-Coder 1.0：API与harness开放，未含权重",
@@ -646,6 +672,51 @@
     }
   ],
   "auditReview": {
+    "windowStart": "2026-12-12T21:31:00+08:00",
+    "windowEnd": "2026-12-13T21:31:00+08:00",
+    "reviewedAt": "2026-12-13T21:40:33+08:00",
+    "verifiedTechnicalClusters": 1,
+    "newTechnicalClusters": 1,
+    "updatedExistingClusters": 0,
+    "documentationClarifications": 1,
+    "researchTracks": {
+      "EmbodiedAgent": {
+        "status": "no_verified_change",
+        "newClusters": 0,
+        "evidence": [
+          "https://github.com/DAGroup-PKU/PyRUA-Lean",
+          "https://developers.openai.com/api/docs/models/gpt-6-astra",
+          "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+        ]
+      },
+      "EmbodiedLargeModels": {
+        "status": "no_verified_change",
+        "newClusters": 0,
+        "evidence": [
+          "https://github.com/DAGroup-PKU/PyRUA-Lean",
+          "https://developers.openai.com/api/docs/models/gpt-6-astra",
+          "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+        ]
+      }
+    },
+    "deduplicatedTrackClusters": 0,
+    "lineages": {
+      "StanfordVL": "no_verified_change",
+      "WorldLabs": "no_verified_change",
+      "AMI": "no_verified_change",
+      "MetaHistorical": "no_verified_change"
+    },
+    "verifiedJobCount": 0,
+    "verifiedInterviewCount": 0,
+    "curriculumChanged": false,
+    "summary": "新备12/18三课；核实Isaac Lab依赖升级1簇与文档澄清1项；Agent/大模型及双团队无已验证新增。",
+    "limitations": [
+      "12仓24端点成功；7候选提交中只完整审读2项，余5（含自动changelog）未审，不凭标题计新增。",
+      "Qwen博客正文不可读；全球中英日/韩检索非穷尽，未发现原始时间及机制均核实的窗口内专项新增。",
+      "所有物理/渲染/真机结果未复现；课程只运行原创合成代码，历史待核候选继续保留。"
+    ]
+  },
+  "previousAuditReview": {
     "windowStart": "2026-12-11T21:40:00+08:00",
     "windowEnd": "2026-12-12T21:40:00+08:00",
     "reviewedAt": "2026-12-12T22:30:00+08:00",
@@ -679,43 +750,6 @@
       "12仓24端点成功，28候选提交仅审4个机制簇，PyRUA两提交合并；其余Isaac23提交未审。",
       "API门户只读200，未注册/推理；权重、训练及真机station未公开，不把旧论文当新成果。",
       "作者仿真/物理/真机测试未运行；全球非穷尽，历史候选仍待核。"
-    ]
-  },
-  "previousAuditReview": {
-    "windowStart": "2026-12-10T21:40:00+08:00",
-    "windowEnd": "2026-12-11T21:40:00+08:00",
-    "reviewedAt": "2026-12-11T22:30:26+08:00",
-    "verifiedTechnicalClusters": 2,
-    "newTechnicalClusters": 2,
-    "updatedExistingClusters": 0,
-    "researchTracks": {
-      "EmbodiedAgent": {
-        "status": "verified_change",
-        "newClusters": 1,
-        "evidenceUrl": "https://arxiv.org/abs/2612.17072v1"
-      },
-      "EmbodiedLargeModels": {
-        "status": "verified_change",
-        "newClusters": 1,
-        "evidenceUrl": "https://arxiv.org/abs/2612.17072v1"
-      }
-    },
-    "deduplicatedTrackClusters": 1,
-    "lineages": {
-      "StanfordVL": "verified_change",
-      "WorldLabs": "no_verified_change",
-      "AMI": "no_verified_change",
-      "MetaHistorical": "no_verified_change"
-    },
-    "verifiedJobCount": 0,
-    "verifiedInterviewCount": 0,
-    "curriculumChanged": false,
-    "summary": "新备12/16三课；OpenSauce双标研究1、StanfordVL流体修复1；World Labs与LeCun线无核得新增，不改纲。",
-    "limitations": [
-      "12仓24端点成功；35提交仅全审流体1，余34及1release未完整机制核验，renderer47文件只部分阅读。",
-      "OpenSauce独立部署/模型接口已核，全部结果与开源工件未完整核验，无本轮仿真或真机复现。",
-      "COMPASS方法已读但全部评测/工件未全核，暂列候选；全球非穷尽，日/韩检索无核得新增。",
-      "历史未审提交、RDE具体Qwen ID与旧候选继续待核；21:40后留下一轮。"
     ]
   },
   "earlierSameDayAuditReview": {
@@ -887,27 +921,36 @@
     "curriculumChanged": false
   },
   "currentAudit": {
-    "windowStart": "2026-12-11T21:40:00+08:00",
-    "windowEnd": "2026-12-12T21:40:00+08:00",
-    "reviewedAt": "2026-12-12T22:30:00+08:00",
-    "verifiedTechnicalClusters": 4,
-    "newTechnicalClusters": 3,
-    "updatedExistingClusters": 1,
+    "windowStart": "2026-12-12T21:31:00+08:00",
+    "windowEnd": "2026-12-13T21:31:00+08:00",
+    "reviewedAt": "2026-12-13T21:40:33+08:00",
+    "verifiedTechnicalClusters": 1,
+    "newTechnicalClusters": 1,
+    "updatedExistingClusters": 0,
+    "documentationClarifications": 1,
     "researchTracks": {
       "EmbodiedAgent": {
-        "status": "verified_change",
-        "newClusters": 1,
-        "evidenceUrl": "https://github.com/DAGroup-PKU/PyRUA-Lean/commit/c76c178839882b94b40c6ecd25b68b13fb4ef723"
+        "status": "no_verified_change",
+        "newClusters": 0,
+        "evidence": [
+          "https://github.com/DAGroup-PKU/PyRUA-Lean",
+          "https://developers.openai.com/api/docs/models/gpt-6-astra",
+          "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+        ]
       },
       "EmbodiedLargeModels": {
-        "status": "verified_change",
-        "newClusters": 1,
-        "evidenceUrl": "https://github.com/DAGroup-PKU/PyRUA-Lean/commit/c76c178839882b94b40c6ecd25b68b13fb4ef723"
+        "status": "no_verified_change",
+        "newClusters": 0,
+        "evidence": [
+          "https://github.com/DAGroup-PKU/PyRUA-Lean",
+          "https://developers.openai.com/api/docs/models/gpt-6-astra",
+          "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+        ]
       }
     },
-    "deduplicatedTrackClusters": 1,
+    "deduplicatedTrackClusters": 0,
     "lineages": {
-      "StanfordVL": "verified_change",
+      "StanfordVL": "no_verified_change",
       "WorldLabs": "no_verified_change",
       "AMI": "no_verified_change",
       "MetaHistorical": "no_verified_change"
@@ -915,11 +958,11 @@
     "verifiedJobCount": 0,
     "verifiedInterviewCount": 0,
     "curriculumChanged": false,
-    "summary": "新备12/17三课；PyRUA-Coder API/harness双标发行1，StanfordVL两环境修订、IsaacLab确定性修复；World Labs及LeCun线无核得新增，不改纲。",
+    "summary": "新备12/18三课；核实Isaac Lab依赖升级1簇与文档澄清1项；Agent/大模型及双团队无已验证新增。",
     "limitations": [
-      "12仓24端点成功，28候选提交仅审4个机制簇，PyRUA两提交合并；其余Isaac23提交未审。",
-      "API门户只读200，未注册/推理；权重、训练及真机station未公开，不把旧论文当新成果。",
-      "作者仿真/物理/真机测试未运行；全球非穷尽，历史候选仍待核。"
+      "12仓24端点成功；7候选提交中只完整审读2项，余5（含自动changelog）未审，不凭标题计新增。",
+      "Qwen博客正文不可读；全球中英日/韩检索非穷尽，未发现原始时间及机制均核实的窗口内专项新增。",
+      "所有物理/渲染/真机结果未复现；课程只运行原创合成代码，历史待核候选继续保留。"
     ]
   }
 }

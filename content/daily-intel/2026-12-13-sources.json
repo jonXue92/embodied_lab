@@ -1,0 +1,170 @@
+{
+  "windowStart": "2026-12-12T21:31:00+08:00",
+  "windowEnd": "2026-12-13T21:31:00+08:00",
+  "retrievedAt": "2026-12-13T21:40:33+08:00",
+  "endpoints": [
+    {
+      "repo": "StanfordVL/BEHAVIOR-1K",
+      "kind": "commits",
+      "rows": []
+    },
+    {
+      "repo": "StanfordVL/BEHAVIOR-1K",
+      "kind": "releases",
+      "rows": []
+    },
+    {
+      "repo": "facebookresearch/vjepa2",
+      "kind": "commits",
+      "rows": []
+    },
+    {
+      "repo": "facebookresearch/vjepa2",
+      "kind": "releases",
+      "rows": []
+    },
+    {
+      "repo": "facebookresearch/jepa-wms",
+      "kind": "commits",
+      "rows": []
+    },
+    {
+      "repo": "facebookresearch/jepa-wms",
+      "kind": "releases",
+      "rows": []
+    },
+    {
+      "repo": "huggingface/lerobot",
+      "kind": "commits",
+      "rows": []
+    },
+    {
+      "repo": "huggingface/lerobot",
+      "kind": "releases",
+      "rows": []
+    },
+    {
+      "repo": "isaac-sim/IsaacLab",
+      "kind": "commits",
+      "rows": [
+        {
+          "sha": "c208a4dd2fc78f3f3bea5d260ae5f00f9b9788c6",
+          "time": "2026-12-13T06:38:31Z",
+          "title": "Defer binding Newton step arguments until graph capture (#9670)",
+          "url": "https://github.com/isaac-sim/IsaacLab/commit/c208a4dd2fc78f3f3bea5d260ae5f00f9b9788c6"
+        },
+        {
+          "sha": "356ed16b8f183862b580468c61b37e659ebc14f9",
+          "time": "2026-12-13T06:29:51Z",
+          "title": "Place Newton suction cups at an Isaac Sim gripper's attachment points (#9671)",
+          "url": "https://github.com/isaac-sim/IsaacLab/commit/356ed16b8f183862b580468c61b37e659ebc14f9"
+        },
+        {
+          "sha": "32bdc3aff5f5329e5f89420406b7c6b423d64ae0",
+          "time": "2026-12-13T06:29:48Z",
+          "title": "Add NewtonJointCfg and stiffen the pick-and-place head's Newton limit (#9669)",
+          "url": "https://github.com/isaac-sim/IsaacLab/commit/32bdc3aff5f5329e5f89420406b7c6b423d64ae0"
+        },
+        {
+          "sha": "08aaa440ccb99b06a2ef604278c49e9456756941",
+          "time": "2026-12-13T06:18:55Z",
+          "title": "Bump Warp to 1.20.1 for deterministic camera rendering (#9672)",
+          "url": "https://github.com/isaac-sim/IsaacLab/commit/08aaa440ccb99b06a2ef604278c49e9456756941"
+        },
+        {
+          "sha": "e042942bc50cdda384d570f2c795044dda477f40",
+          "time": "2026-12-13T05:36:55Z",
+          "title": "Remove obsolete Kit and solver compatibility code from Newton Subpackage (#9668)",
+          "url": "https://github.com/isaac-sim/IsaacLab/commit/e042942bc50cdda384d570f2c795044dda477f40"
+        },
+        {
+          "sha": "ff8a0cf6c00d1c51f3cf7964e9f08bee15f1d8a1",
+          "time": "2026-12-13T05:30:17Z",
+          "title": "Document that operator resets pause teleoperation (#9622)",
+          "url": "https://github.com/isaac-sim/IsaacLab/commit/ff8a0cf6c00d1c51f3cf7964e9f08bee15f1d8a1"
+        },
+        {
+          "sha": "83c6267946bd6d9e9c6ae0058602c03cf50f8e53",
+          "time": "2026-12-13T05:08:33Z",
+          "title": "[CI][Auto Version Bump] Compile changelog fragments (schedule)",
+          "url": "https://github.com/isaac-sim/IsaacLab/commit/83c6267946bd6d9e9c6ae0058602c03cf50f8e53"
+        }
+      ]
+    },
+    {
+      "repo": "isaac-sim/IsaacLab",
+      "kind": "releases",
+      "rows": []
+    },
+    {
+      "repo": "NVIDIA/Isaac-GR00T",
+      "kind": "commits",
+      "rows": []
+    },
+    {
+      "repo": "NVIDIA/Isaac-GR00T",
+      "kind": "releases",
+      "rows": []
+    },
+    {
+      "repo": "Physical-Intelligence/openpi",
+      "kind": "commits",
+      "rows": []
+    },
+    {
+      "repo": "Physical-Intelligence/openpi",
+      "kind": "releases",
+      "rows": []
+    },
+    {
+      "repo": "Robbyant/lingbot-vla",
+      "kind": "commits",
+      "rows": []
+    },
+    {
+      "repo": "Robbyant/lingbot-vla",
+      "kind": "releases",
+      "rows": []
+    },
+    {
+      "repo": "Robbyant/lingbot-world",
+      "kind": "commits",
+      "rows": []
+    },
+    {
+      "repo": "Robbyant/lingbot-world",
+      "kind": "releases",
+      "rows": []
+    },
+    {
+      "repo": "MINT-SJTU/Evo-RL",
+      "kind": "commits",
+      "rows": []
+    },
+    {
+      "repo": "MINT-SJTU/Evo-RL",
+      "kind": "releases",
+      "rows": []
+    },
+    {
+      "repo": "OpenSenseNova/SenseNova-RoboRSI",
+      "kind": "commits",
+      "rows": []
+    },
+    {
+      "repo": "OpenSenseNova/SenseNova-RoboRSI",
+      "kind": "releases",
+      "rows": []
+    },
+    {
+      "repo": "DAGroup-PKU/PyRUA-Lean",
+      "kind": "commits",
+      "rows": []
+    },
+    {
+      "repo": "DAGroup-PKU/PyRUA-Lean",
+      "kind": "releases",
+      "rows": []
+    }
+  ]
+}
